@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Jika Anda menggunakan kode atau kerangka konseptual ini, silakan kutip karya ilmiah berikut."
+title: "Geometri Prima: Hukum Garis Batas, Logika 'DAN', dan Efisiensi Ruang Tiga Dimensi dalam Kelahiran Bilangan Prima (Primzahlgeometrie)"
+authors:
+  - family-names: "Raviyanto"
+    orcid: "https://orcid.org/0009-0001-8397-4497"
+  - family-names: "AVA"
+doi: "10.5281/zenodo.25113937"
+url: "https://doi.org/10.5281/zenodo.25113937"
+license: "CC-BY-4.0"
+year: 2026
