@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi Interaktif — Geometri Prima (Primzahlgeometrie)</title>
+  <style>
+    :root { --primary: #0f766e; --accent: #b45309; --danger: #dc2626; --dark: #111827; --muted: #4b5563; --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--dark); margin: 0; padding: 1.5rem 1rem; line-height: 1.6; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header { background: var(--card); padding: 1.5rem 2rem; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    header h1 { font-size: 1.4rem; margin: 0; }
+    header p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.92rem; }
+    .back-btn { text-decoration: none; color: var(--primary); font-weight: 600; border: 1px solid var(--primary); padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.9rem; }
+    .back-btn:hover { background: #f0fdfa; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .panel h2 { font-size: 1.15rem; margin: 0 0 0.35rem; color: var(--primary); }
+    .panel .desc { font-size: 0.9rem; color: var(--muted); margin: 0 0 1rem; }
+    .canvas-box { width: 100%; display: flex; justify-content: center; background: #ffffff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    canvas { display: block; max-width: 100%; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem; margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
+    button { background: var(--primary); color: #fff; border: none; padding: 0.45rem 0.95rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.88rem; }
+    button:hover { background: #115e59; }
+    button.sec { background: #e2e8f0; color: var(--dark); }
+    button.sec:hover { background: #cbd5e1; }
+    label { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 500; }
+    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+    select { padding: 0.35rem 0.6rem; border-radius: 6px; border: 1px solid var(--border); font-weight: 600; }
+    .readout { margin-left: auto; font-family: monospace; background: #f1f5f9; padding: 0.3rem 0.65rem; border-radius: 6px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Simulasi Interaktif: Geometri Prima (<em>Primzahlgeometrie</em>)</h1>
+      <p>Raviyanto &amp; AVA &bull; DOI: <a href="https://doi.org/10.5281/zenodo.25113937" target="_blank" rel="noopener">10.5281/zenodo.25113937</a></p>
+    </div>
+    <a class="back-btn" href="index.html">&larr; Kembali ke Artikel Utama</a>
+  </header>
+
+  <div class="grid">
+    <!-- PANEL 1: KAKEYA DELTOID -->
+    <section class="panel">
+      <h2>1. Rotasi Jarum Kakeya 360&deg; di dalam Deltoid 3-Titik (Simetri 3-Lipat)</h2>
+      <p class="desc">Jarum satuan (<em>L</em> = 1) berputar penuh 360&deg; dengan kedua ujungnya menyentuh batas kurva deltoid (luas &pi;/8, menghemat 50% ruang dibanding cakram &pi;/4).</p>
+      <div class="canvas-box"><canvas id="cvKakeya" width="880" height="400"></canvas></div>
+      <div class="controls">
+        <button id="btnPlayKakeya">Jeda</button>
+        <button id="btnResetKakeya" class="sec">Reset</button>
+        <label>Sudut &theta;: <input type="range" id="rngTheta" min="0" max="360" step="0.5" value="0"></label>
+        <label><input type="checkbox" id="chkTrail" checked> Jejak Sapuan</label>
+        <label><input type="checkbox" id="chkCircle" checked> Cakram &pi;/4</label>
+        <span class="readout" id="outKakeya">&theta; = 0.0&deg;</span>
+      </div>
+    </section>
+
+    <!-- PANEL 2: SARINGAN 6k ± 1 -->
+    <section class="panel">
+      <h2>2. Saringan Dinamis Koridor 6k &plusmn; 1 &amp; Identitas Gnomon (2&sup2; &minus; 1&sup2; = 3&sup1;)</h2>
+      <p class="desc">Poros simetri 6<em>k</em> memisahkan dua cermin kandidat (6<em>k</em> &minus; 1 dan 6<em>k</em> + 1). Bilangan komposit digugurkan oleh hukum <em>k</em> = 6<em>ab</em> &plusmn; <em>a</em> &plusmn; <em>b</em>.</p>
+      <div class="canvas-box"><canvas id="cvSieve" width="880" height="320"></canvas></div>
+      <div class="controls">
+        <button id="btnPlaySieve">Jeda</button>
+        <button id="btnResetSieve" class="sec">Ulangi</button>
+        <label>Batas Indeks <em>k</em>: <input type="range" id="rngK" min="1" max="25" step="1" value="1"></label>
+        <span class="readout" id="outSieve">k = 1 | Prima: 2</span>
+      </div>
+    </section>
+
+    <!-- PANEL 3: MEDAN HINGGA F_p^2 -->
+    <section class="panel">
+      <h2>3. Sapuan (p + 1) Arah Himpunan Kakeya pada Medan Hingga F<sub>p</sub><sup>2</sup></h2>
+      <p class="desc">Setiap bilangan prima <em>p</em> dari koridor 6<em>k</em> &plusmn; 1 membentuk kisi <em>p</em> &times; <em>p</em>. Garis-garis di seluruh (<em>p</em> + 1) arah menyatu menjadi himpunan Kakeya <em>K</em> dengan kepadatan menuju 50%.</p>
+      <div class="canvas-box"><canvas id="cvFinite" width="880" height="400"></canvas></div>
+      <div class="controls">
+        <button id="btnPlayFinite">Jeda</button>
+        <label>Prima <em>p</em> (6<em>k</em>&plusmn;1):
+          <select id="selPrime">
+            <option value="5">p = 5 (6&middot;1 &minus; 1)</option>
+            <option value="7">p = 7 (6&middot;1 + 1)</option>
+            <option value="11">p = 11 (6&middot;2 &minus; 1)</option>
+            <option value="13" selected>p = 13 (6&middot;2 + 1)</option>
+            <option value="17">p = 17 (6&middot;3 &minus; 1)</option>
+            <option value="19">p = 19 (6&middot;3 + 1)</option>
+            <option value="23">p = 23 (6&middot;4 &minus; 1)</option>
+          </select>
+        </label>
+        <label>Arah ke-: <input type="range" id="rngDir" min="1" max="14" step="1" value="1"></label>
+        <span class="readout" id="outFinite">Arah: 1/14 | |K|: 13/169</span>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+// ================= 1. ANIMASI KAKEYA DELTOID =================
+const cvK = document.getElementById("cvKakeya");
+const ctxK = cvK.getContext("2d");
+const rngTheta = document.getElementById("rngTheta");
+const chkTrail = document.getElementById("chkTrail");
+const chkCircle = document.getElementById("chkCircle");
+const outKakeya = document.getElementById("outKakeya");
+let playK = true, thetaDeg = 0;
+
+document.getElementById("btnPlayKakeya").onclick = (e) => {
+  playK = !playK;
+  e.target.textContent = playK ? "Jeda" : "Putar";
+};
+document.getElementById("btnResetKakeya").onclick = () => {
+  thetaDeg = 0;
+  rngTheta.value = 0;
+};
+rngTheta.oninput = () => {
+  playK = false;
+  document.getElementById("btnPlayKakeya").textContent = "Putar";
+  thetaDeg = parseFloat(rngTheta.value);
+};
+
+function deltoidPt(t, r) {
+  return {
+    x: 2 * r * Math.cos(t) + r * Math.cos(2 * t),
+    y: 2 * r * Math.sin(t) - r * Math.sin(2 * t)
+  };
+}
+
+function drawKakeya() {
+  const W = cvK.width, H = cvK.height;
+  ctxK.clearRect(0, 0, W, H);
+  const cx = W * 0.36, cy = H * 0.52;
+  const scale = 235; // 1 satuan panjang jarum = 235 px
+  const r = 0.25 * scale;
+
+  // Grid halus
+  ctxK.strokeStyle = "#f1f5f9";
+  ctxK.lineWidth = 1;
+  for (let gx = 40; gx < W; gx += 40) { ctxK.beginPath(); ctxK.moveTo(gx, 0); ctxK.lineTo(gx, H); ctxK.stroke(); }
+  for (let gy = 40; gy < H; gy += 40) { ctxK.beginPath(); ctxK.moveTo(0, gy); ctxK.lineTo(W, gy); ctxK.stroke(); }
+
+  // Lingkaran klasik pembanding (diameter = 1 -> radius = 0.5)
+  if (chkCircle.checked) {
+    ctxK.save();
+    ctxK.beginPath();
+    ctxK.arc(cx + 0.25 * scale, cy, 0.5 * scale, 0, Math.PI * 2);
+    ctxK.strokeStyle = "#94a3b8";
+    ctxK.setLineDash([6, 5]);
+    ctxK.lineWidth = 1.5;
+    ctxK.stroke();
+    ctxK.restore();
+  }
+
+  // Isi dan batas kurva Deltoid
+  ctxK.beginPath();
+  for (let i = 0; i <= 360; i++) {
+    const t = (i * Math.PI) / 180;
+    const pt = deltoidPt(t, r);
+    const px = cx + pt.x, py = cy - pt.y;
+    if (i === 0) ctxK.moveTo(px, py); else ctxK.lineTo(px, py);
+  }
+  ctxK.closePath();
+  ctxK.fillStyle = "rgba(204, 251, 241, 0.55)";
+  ctxK.fill();
+  ctxK.strokeStyle = "#0f766e";
+  ctxK.lineWidth = 2.5;
+  ctxK.stroke();
+
+  // Jejak sapuan jarum hingga sudut saat ini
+  const th = (thetaDeg * Math.PI) / 180;
+  if (chkTrail.checked) {
+    const steps = Math.floor(thetaDeg / 4);
+    ctxK.strokeStyle = "rgba(180, 83, 9, 0.16)";
+    ctxK.lineWidth = 1.2;
+    for (let s = 0; s <= steps; s++) {
+      const a = (s * 4 * Math.PI) / 180;
+      const p1 = deltoidPt(-a, r);
+      const p2 = deltoidPt(Math.PI - a, r);
+      ctxK.beginPath();
+      ctxK.moveTo(cx + p1.x, cy - p1.y);
+      ctxK.lineTo(cx + p2.x, cy - p2.y);
+      ctxK.stroke();
+    }
+  }
+
+  // 3 titik puncak pengunci simetri (cusps)
+  [0, (2 * Math.PI) / 3, (4 * Math.PI) / 3].forEach((ct) => {
+    const cp = deltoidPt(ct, r);
+    ctxK.beginPath();
+    ctxK.arc(cx + cp.x, cy - cp.y, 5.5, 0, Math.PI * 2);
+    ctxK.fillStyle = "#dc2626";
+    ctxK.fill();
+  });
+
+  // Jarum satuan aktif (L = 1)
+  const p1 = deltoidPt(-th, r);
+  const p2 = deltoidPt(Math.PI - th, r);
+  const tang = deltoidPt(-2 * th, r);
+
+  ctxK.beginPath();
+  ctxK.moveTo(cx + p1.x, cy - p1.y);
+  ctxK.lineTo(cx + p2.x, cy - p2.y);
+  ctxK.strokeStyle = "#b45309";
+  ctxK.lineWidth = 4.2;
+  ctxK.lineCap = "round";
+  ctxK.stroke();
+
+  // Ujung jarum & titik singgung
+  [p1, p2].forEach((ep) => {
+    ctxK.beginPath();
+    ctxK.arc(cx + ep.x, cy - ep.y, 5, 0, Math.PI * 2);
+    ctxK.fillStyle = "#111827";
+    ctxK.fill();
+  });
+  ctxK.beginPath();
+  ctxK.arc(cx + tang.x, cy - tang.y, 4.5, 0, Math.PI * 2);
+  ctxK.fillStyle = "#2563eb";
+  ctxK.fill();
+
+  // Legenda informasi di kanan kanvas
+  const lx = W * 0.66;
+  ctxK.fillStyle = "#111827";
+  ctxK.font = "bold 14px system-ui, sans-serif";
+  ctxK.fillText("Parameter Geometri Kakeya", lx, 65);
+  ctxK.font = "13px system-ui, sans-serif";
+  ctxK.fillStyle = "#334155";
+  ctxK.fillText("• Panjang Jarum (L) : 1.000 satuan", lx, 95);
+  ctxK.fillText("• Luas Deltoid (3-Cusp) : π/8 ≈ 0.3927", lx, 120);
+  ctxK.fillText("• Luas Lingkaran Penuh : π/4 ≈ 0.7854", lx, 145);
+  ctxK.fillText("• Efisiensi Ruang : 50.0% lebih hemat", lx, 170);
+  ctxK.fillStyle = "#dc2626";
+  ctxK.fillText("● 3 Titik Pengunci Simetri (120°)", lx, 210);
+  ctxK.fillStyle = "#2563eb";
+  ctxK.fillText("● Titik Singgung Peluncur (φ = -2θ)", lx, 235);
+  ctxK.fillStyle = "#b45309";
+  ctxK.fillText("▬ Jarum Satuan Aktif", lx, 260);
+
+  outKakeya.textContent = `θ = ${thetaDeg.toFixed(1)}° (${thetaDeg >= 180 ? "180°+ berbalik arah" : "rotasi fase 1"})`;
+}
+
+// ================= 2. ANIMASI SARINGAN 6k ± 1 =================
+const cvS = document.getElementById("cvSieve");
+const ctxS = cvS.getContext("2d");
+const rngK = document.getElementById("rngK");
+const outSieve = document.getElementById("outSieve");
+let playS = true, currentK = 1, timerS = 0;
+
+const K_MAX = 25;
+const gugurMin = new Map(), gugurPls = new Map();
+for (let a = 1; a <= 7; a++) {
+  for (let b = 1; b <= 7; b++) {
+    const k1 = 6 * a * b - a - b;
+    if (k1 >= 1 && k1 <= K_MAX && !gugurPls.has(k1)) gugurPls.set(k1, `${6*a-1}×${6*b-1}`);
+    const k2 = 6 * a * b + a + b;
+    if (k2 >= 1 && k2 <= K_MAX && !gugurPls.has(k2)) gugurPls.set(k2, `${6*a+1}×${6*b+1}`);
+    const k3 = 6 * a * b + a - b;
+    if (k3 >= 1 && k3 <= K_MAX && !gugurMin.has(k3)) gugurMin.set(k3, `${6*a-1}×${6*b+1}`);
+  }
+}
+
+document.getElementById("btnPlaySieve").onclick = (e) => {
+  playS = !playS;
+  e.target.textContent = playS ? "Jeda" : "Putar";
+};
+document.getElementById("btnResetSieve").onclick = () => {
+  currentK = 1;
+  rngK.value = 1;
+};
+rngK.oninput = () => {
+  playS = false;
+  document.getElementById("btnPlaySieve").textContent = "Putar";
+  currentK = parseInt(rngK.value, 10);
+};
+
+function drawSieve() {
+  const W = cvS.width, H = cvS.height;
+  ctxS.clearRect(0, 0, W, H);
+
+  const marginL = 95, marginR = 30;
+  const stepX = (W - marginL - marginR) / (K_MAX + 1);
+  const yPls = H * 0.28, yAxis = H * 0.52, yMin = H * 0.76;
+
+  // Poros simetri 6k
+  ctxS.beginPath();
+  ctxS.moveTo(marginL, yAxis);
+  ctxS.lineTo(W - marginR, yAxis);
+  ctxS.strokeStyle = "#1e293b";
+  ctxS.lineWidth = 2;
+  ctxS.stroke();
+
+  ctxS.fillStyle = "#1e293b";
+  ctxS.font = "bold 12px system-ui, sans-serif";
+  ctxS.fillText("6k + 1", 18, yPls + 4);
+  ctxS.fillText("Poros 6k", 18, yAxis + 4);
+  ctxS.fillText("6k − 1", 18, yMin + 4);
+
+  let primeCount = 0;
+  for (let k = 1; k <= currentK; k++) {
+    const x = marginL + k * stepX;
+    const isActive = (k === currentK);
+
+    // Garis vertikal cermin k
+    ctxS.beginPath();
+    ctxS.moveTo(x, yPls);
+    ctxS.lineTo(x, yMin);
+    ctxS.strokeStyle = isActive ? "rgba(15, 118, 110, 0.45)" : "#e2e8f0";
+    ctxS.lineWidth = isActive ? 2.5 : 1;
+    ctxS.stroke();
+
+    // Label indeks k di poros
+    ctxS.fillStyle = isActive ? "#0f766e" : "#64748b";
+    ctxS.font = isActive ? "bold 11px monospace" : "10px monospace";
+    ctxS.textAlign = "center";
+    ctxS.fillText(k, x, yAxis - 6);
+
+    // Atas: 6k + 1
+    const pPls = 6 * k + 1;
+    const compPls = gugurPls.get(k);
+    if (!compPls) primeCount++;
+    drawNode(ctxS, x, yPls, pPls, !compPls, compPls, true, isActive);
+
+    // Bawah: 6k - 1
+    const pMin = 6 * k - 1;
+    const compMin = gugurMin.get(k);
+    if (!compMin) primeCount++;
+    drawNode(ctxS, x, yMin, pMin, !compMin, compMin, false, isActive);
+  }
+  ctxS.textAlign = "left";
+  outSieve.textContent = `k = 1..${currentK} | Prima Lolos: ${primeCount}/${currentK * 2}`;
+}
+
+function drawNode(ctx, x, y, val, isPrime, factorStr, isTop, highlight) {
+  ctx.beginPath();
+  ctx.arc(x, y, highlight ? 11 : 8.5, 0, Math.PI * 2);
+  ctx.fillStyle = isPrime ? "#0f766e" : "#fee2e2";
+  ctx.fill();
+  ctx.strokeStyle = isPrime ? "#0f766e" : "#dc2626";
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+
+  ctx.fillStyle = isPrime ? "#ffffff" : "#dc2626";
+  ctx.font = "bold 9.5px system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(val, x, y + 3.5);
+
+  if (!isPrime) {
+    ctx.fillStyle = "#dc2626";
+    ctx.font = "9px monospace";
+    ctx.fillText(factorStr, x, isTop ? y - 16 : y + 23);
+  }
+}
+
+// ================= 3. ANIMASI MEDAN HINGGA F_p^2 =================
+const cvF = document.getElementById("cvFinite");
+const ctxF = cvF.getContext("2d");
+const selPrime = document.getElementById("selPrime");
+const rngDir = document.getElementById("rngDir");
+const outFinite = document.getElementById("outFinite");
+let playF = true, dirStep = 1, timerF = 0;
+
+document.getElementById("btnPlayFinite").onclick = (e) => {
+  playF = !playF;
+  e.target.textContent = playF ? "Jeda" : "Putar";
+};
+selPrime.onchange = () => {
+  const p = parseInt(selPrime.value, 10);
+  rngDir.max = p + 1;
+  dirStep = 1;
+  rngDir.value = 1;
+};
+rngDir.oninput = () => {
+  playF = false;
+  document.getElementById("btnPlayFinite").textContent = "Putar";
+  dirStep = parseInt(rngDir.value, 10);
+};
+
+function drawFinite() {
+  const W = cvF.width, H = cvF.height;
+  ctxF.clearRect(0, 0, W, H);
+  const p = parseInt(selPrime.value, 10);
+  const gridSize = 310;
+  const ox = 85, oy = 45;
+  const cell = gridSize / (p - 1);
+
+  // Kisi penuh F_p^2
+  for (let x = 0; x < p; x++) {
+    for (let y = 0; y < p; y++) {
+      const px = ox + x * cell;
+      const py = oy + (p - 1 - y) * cell;
+      ctxF.beginPath();
+      ctxF.arc(px, py, p > 17 ? 2.5 : 3.5, 0, Math.PI * 2);
+      ctxF.fillStyle = "#e2e8f0";
+      ctxF.fill();
+    }
+  }
+
+  // Bangun himpunan titik Kakeya hingga dirStep
+  const activeSet = new Set();
+  let latestLine = [];
+  let latestLabel = "";
+
+  for (let d = 1; d <= dirStep; d++) {
+    const pts = [];
+    if (d <= p) {
+      const m = d - 1;
+      const bm = ((-m * m) % p + p) % p;
+      for (let x = 0; x < p; x++) {
+        const y = (m * x + bm) % p;
+        pts.push([x, y]);
+        activeSet.add(`${x},${y}`);
+      }
+      if (d === dirStep) latestLabel = `Gradien m = ${m} (y ≡ ${m}x + ${bm} mod ${p})`;
+    } else {
+      for (let y = 0; y < p; y++) {
+        pts.push([0, y]);
+        activeSet.add(`0,${y}`);
+      }
+      if (d === dirStep) latestLabel = `Gradien m = ∞ (x ≡ 0 mod ${p})`;
+    }
+    if (d === dirStep) latestLine = pts;
+  }
+
+  // Gambar semua titik terakumulasi dalam Himpunan Kakeya K
+  activeSet.forEach((key) => {
+    const [x, y] = key.split(",").map(Number);
+    const px = ox + x * cell;
+    const py = oy + (p - 1 - y) * cell;
+    ctxF.beginPath();
+    ctxF.arc(px, py, p > 17 ? 4 : 5.5, 0, Math.PI * 2);
+    ctxF.fillStyle = "#0f766e";
+    ctxF.fill();
+  });
+
+  // Sorot garis arah aktif saat ini
+  latestLine.forEach(([x, y]) => {
+    const px = ox + x * cell;
+    const py = oy + (p - 1 - y) * cell;
+    ctxF.beginPath();
+    ctxF.arc(px, py, p > 17 ? 6 : 8, 0, Math.PI * 2);
+    ctxF.strokeStyle = "#dc2626";
+    ctxF.lineWidth = 2;
+    ctxF.stroke();
+  });
+
+  // Panel info kanan
+  const infoX = 460;
+  const ratio = ((activeSet.size / (p * p)) * 100).toFixed(2);
+  const dvirBound = (p * (p + 1)) / 2;
+
+  ctxF.fillStyle = "#111827";
+  ctxF.font = "bold 14px system-ui, sans-serif";
+  ctxF.fillText(`Medan Hingga F_${p}² (Modulus Prima p = ${p})`, infoX, 75);
+  ctxF.font = "13px system-ui, sans-serif";
+  ctxF.fillStyle = "#334155";
+  ctxF.fillText(`• Total Titik Kisi (p²) : ${p * p} titik`, infoX, 108);
+  ctxF.fillText(`• Arah Tersapu : ${dirStep} dari ${p + 1} arah`, infoX, 134);
+  ctxF.fillText(`• Ukuran Himpunan |K| : ${activeSet.size} titik (${ratio}%)`, infoX, 160);
+  ctxF.fillText(`• Batas Bawah Zeev Dvir : ${dvirBound} titik`, infoX, 186);
+
+  ctxF.fillStyle = "#dc2626";
+  ctxF.font = "bold 12.5px monospace";
+  ctxF.fillText(`Garis Aktif: ${latestLabel}`, infoX, 226);
+
+  outFinite.textContent = `Arah: ${dirStep}/${p + 1} | |K|: ${activeSet.size}/${p * p} (${ratio}%)`;
+}
+
+// ================= LOOP ANIMASI UTAMA =================
+function animate() {
+  if (playK) {
+    thetaDeg = (thetaDeg + 0.8) % 360;
+    rngTheta.value = thetaDeg.toFixed(1);
+  }
+  drawKakeya();
+
+  if (playS) {
+    timerS++;
+    if (timerS % 28 === 0) {
+      currentK = currentK < K_MAX ? currentK + 1 : 1;
+      rngK.value = currentK;
+    }
+  }
+  drawSieve();
+
+  if (playF) {
+    timerF++;
+    if (timerF % 24 === 0) {
+      const maxD = parseInt(selPrime.value, 10) + 1;
+      dirStep = dirStep < maxD ? dirStep + 1 : 1;
+      rngDir.value = dirStep;
+    }
+  }
+  drawFinite();
+
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
