@@ -1,71 +1,799 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Geometri Prima (Primzahlgeometrie) — Raviyanto &amp; AVA</title>
-  <meta name="description" content="Hukum Garis Batas, Logika DAN, dan Efisiensi Ruang Tiga Dimensi dalam Kelahiran Bilangan Prima. Publikasi terbuka &amp; pembuktian komputasional.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Geometri Prima (Primzahlgeometrie) — Raviyanto &amp; AVA">
-  <meta property="og:description" content="Sintesis filsafat matematika, teori bilangan (koridor 6k ± 1), simetri kuantum, dan efisiensi kurva Kakeya.">
-  <meta property="og:url" content="https://raviyanto.github.io/geometri-prima/">
-  <meta property="og:image" content="https://raviyanto.github.io/geometri-prima/peta_geometri_prima.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geometri Prima — Transformasi Segitiga Sama Sisi ke Persegi (Kubus 2D)</title>
+  <meta name="description" content="Laboratorium geometri interaktif Geometri Prima: perbandingan diseksi simetris 4 pasang kembar (8 keping) dan konstruksi berengsel Haberdasher (4 keping) karya Henry Dudeney." />
   <style>
-    :root { --primary: #0f766e; --dark: #111827; --muted: #4b5563; --bg: #f9fafb; --card: #ffffff; --border: #e5e7eb; }
-    * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; color: var(--dark); background: var(--bg); margin: 0; padding: 2rem 1rem; }
-    .container { max-width: 860px; margin: 0 auto; background: var(--card); padding: 2.5rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
-    .badge { display: inline-block; background: #ccfbf1; color: var(--primary); font-weight: 600; font-size: 0.85rem; padding: 0.25rem 0.75rem; border-radius: 999px; margin-bottom: 0.75rem; }
-    h1 { font-size: 1.85rem; line-height: 1.25; margin: 0 0 0.75rem; }
-    .authors { color: var(--muted); font-size: 1rem; margin-bottom: 1.5rem; }
-    .authors a { color: var(--primary); text-decoration: none; font-weight: 500; }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
-    .btn { display: inline-block; padding: 0.65rem 1.15rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem; text-decoration: none; border: 1px solid var(--primary); transition: 0.15s; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: #115e59; }
-    .btn-outline { background: #fff; color: var(--primary); }
-    .btn-outline:hover { background: #f0fdfa; }
-    figure { margin: 0 0 2rem; text-align: center; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
-    figure img { max-width: 100%; height: auto; border-radius: 4px; }
-    figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.6rem; }
-    h2 { font-size: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; margin-top: 1.75rem; }
-    .cite-box { background: #f3f4f6; padding: 1rem; border-radius: 8px; font-family: monospace; font-size: 0.85rem; overflow-x: auto; border: 1px solid var(--border); }
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --grid-minor: rgba(148, 163, 184, 0.22);
+      --grid-major: rgba(100, 116, 139, 0.35);
+      --axis: #ef4444;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --grid-minor: rgba(71, 85, 105, 0.22);
+      --grid-major: rgba(100, 116, 139, 0.38);
+      --axis: #f87171;
+      --shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.35rem;
+      max-width: 720px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.55rem;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+
+    html:not(.dark) button.active {
+      color: #ffffff;
+    }
+
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+      background: var(--surface-2);
+      padding: 0.85rem 1rem;
+      border-radius: 0.7rem;
+    }
+
+    .slider-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      min-width: 155px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      min-width: 200px;
+      accent-color: var(--accent);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .presets {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .presets button {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+    }
+
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .toggles label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .canvas-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .canvas-grid.dual {
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.4rem;
+      font-weight: 600;
+    }
+
+    svg.geo-canvas {
+      width: 100%;
+      height: auto;
+      max-height: 500px;
+      display: block;
+      background: var(--surface-2);
+      border-radius: 0.65rem;
+      border: 1px solid var(--border);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.65rem;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      background: var(--surface-2);
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .notes ul {
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .notes li + li {
+      margin-top: 0.45rem;
+    }
+
+    .notes strong {
+      color: var(--text);
+    }
+
+    footer {
+      margin-top: 2.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
   </style>
 </head>
 <body>
-  <main class="container">
-    <span class="badge">Open Science &bull; CC BY 4.0 &bull; DOI: 10.5281/zenodo.25113937</span>
-    <h1>Geometri Prima: Hukum Garis Batas, Logika &ldquo;DAN&rdquo;, dan Efisiensi Ruang Tiga Dimensi dalam Kelahiran Bilangan Prima (<em>Primzahlgeometrie</em>)</h1>
-    <p class="authors">
-      <strong>Raviyanto</strong> (<a href="https://orcid.org/0009-0001-8397-4497" target="_blank" rel="noopener">ORCID: 0009-0001-8397-4497</a>) &amp; <strong>AVA</strong>
-    </p>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Geometri Prima • Laboratorium Interaktif</span>
+        <h1>Transformasi Segitiga Sama Sisi (60°) ke Persegi / Kubus 2D (90°)</h1>
+        <p class="subtitle">
+          Eksplorasi koordinat eksak kekakuan bentuk (<em>rigid dissection</em>): membandingkan
+          <strong>4 Pasang Kembar (8 Keping Simetris Cermin)</strong> dengan
+          <strong>4 Keping Berengsel Haberdasher (Henry Dudeney, 1902)</strong> tanpa distorsi luas maupun sudut.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button id="themeBtn" type="button" title="Ganti Tema Gelap / Terang">☀ Mode Terang</button>
+        <button id="exportSvgBtn" type="button" title="Unduh diagram aktif sebagai berkas SVG">⬇ Unduh SVG</button>
+      </div>
+    </header>
 
-    <div class="actions">
-      <a class="btn btn-primary" href="https://doi.org/10.5281/zenodo.25113937" target="_blank" rel="noopener">Unduh PDF (ID &amp; DE) &mdash; Zenodo</a>
-      <a class="btn btn-outline" href="https://github.com/Raviyanto/geometri-prima" target="_blank" rel="noopener">Kode Python &mdash; GitHub</a>
-      <a class="btn btn-outline" href="https://explore.openaire.eu/search/publication?pid=10.5281/zenodo.25113937" target="_blank" rel="noopener">Indeks OpenAIRE</a>
-      <a class="btn btn-outline" href="kubus_bumi.html">Simulasi 3D: Kubus Bumi 6-Piramida</a>
-      <a class="btn btn-outline" href="simulasi.html">Simulasi Interaktif (Animasi)</a>
-    </div>
+    <section class="controls-panel" aria-label="Kontrol Simulasi">
+      <div class="mode-tabs">
+        <button class="mode-btn active" data-mode="sym8" type="button">1. 4 Pasang Kembar (8 Keping Simetris)</button>
+        <button class="mode-btn" data-mode="hab4" type="button">2. 4 Keping Haberdasher (Dudeney 1902)</button>
+        <button class="mode-btn" data-mode="dual" type="button">3. Bandingkan Keduanya</button>
+      </div>
 
-    <figure>
-      <img src="peta_geometri_prima.png" alt="Peta Saringan Koridor Prima 6k ± 1 dan Efisiensi Gerak Jarum Kakeya">
-      <figcaption>Verifikasi komputasional saringan aljabar koridor 6k &plusmn; 1 dan efisiensi rotasi jarum Kakeya dalam kurva deltoid 3-titik (Luas = &pi;/8).</figcaption>
-    </figure>
+      <div class="slider-row">
+        <span class="slider-label" id="tLabel">Transisi t = 0.00 (Segitiga)</span>
+        <input id="tSlider" type="range" min="0" max="1" step="0.005" value="0" aria-label="Parameter transisi segitiga ke persegi" />
+        <div class="presets">
+          <button id="playBtn" type="button">▶ Putar</button>
+          <button class="preset-btn" data-t="0" type="button">Segitiga (0)</button>
+          <button class="preset-btn" data-t="0.5" type="button">Tengah (0.5)</button>
+          <button class="preset-btn" data-t="1" type="button">Persegi (1)</button>
+        </div>
+      </div>
 
-    <figure>
-      <img src="peta_kakeya_medan_prima.png" alt="Konstruksi Himpunan Kakeya pada Kisi Medan Hingga F_p^2">
-      <figcaption>Jembatan komputasional saringan 6k &plusmn; 1 menuju himpunan Kakeya pada kisi medan hingga F<sub>p</sub><sup>2</sup> (memuat seluruh p + 1 arah dengan konvergensi kepadatan menuju 50%).</figcaption>
-    </figure>
+      <div class="toggles">
+        <label><input type="checkbox" id="chkGrid" checked /> Tampilkan Kisi Koordinat</label>
+        <label><input type="checkbox" id="chkAxis" checked /> Tampilkan Poros Cermin &amp; Engsel</label>
+        <label><input type="checkbox" id="chkLabels" checked /> Tampilkan Label Keping</label>
+      </div>
+    </section>
 
-    <h2>Abstrak (Bahasa Indonesia)</h2>
-    <p>Artikel ini merumuskan kerangka konseptual <strong>Geometri Prima</strong> (<em>Primzahlgeometrie</em>), sebuah sintesis antara filsafat matematika, teori bilangan, simetri kuantum, dan geometri ruang tiga dimensi. Kerangka ini memandang garis kritis Riemann Re(s) = 1/2 sebagai garis batas cermin (1 | 2) yang direkonsiliasi oleh Logika &ldquo;DAN&rdquo; menjadi keutuhan induk 3 (1 &mdash; 3 &mdash; 2), berakar pada identitas gnomon 2&sup2; &minus; 1&sup2; = 3&sup1; serta sumbu distribusi prima 6k &plusmn; 1. Melalui penyatuan isomorfisme spin 1/2, tritunggal partikel atom, evolusi ontologis dimensi (1D&ndash;3D), dan prinsip efisiensi gerak jarum Kakeya, bilangan prima didefinisikan ulang sebagai bilangan dasar yang paling efisien tanpa redundansi faktor.</p>
+    <section id="canvasGrid" class="canvas-grid">
+      <div class="card" id="cardSym8">
+        <div class="card-header">
+          <span class="card-title">Metode 1 — 4 Pasang Kembar (8 Keping Simetris Cermin)</span>
+          <span class="card-tag">Poros x = 0 Terjaga • Ruas Potong = s/2</span>
+        </div>
+        <svg id="svgSym8" class="geo-canvas" viewBox="-2.6 -0.6 5.2 3.1" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
 
-    <h2>Zusammenfassung (Deutsch)</h2>
-    <p>Dieser Beitrag entwirft den konzeptionellen Rahmen der <strong>Primzahlgeometrie</strong> als Synthese aus Philosophie der Mathematik, Zahlentheorie, Quantensymmetrie und dreidimensionaler Raumgeometrie. Ausgehend von der Gnomon-Identit&auml;t 2&sup2; &minus; 1&sup2; = 3&sup1; und der Symmetrieachse 6k &plusmn; 1 verbindet der Ansatz die Riemannsche kritische Linie Re(s) = 1/2 mit dem Kakeya-Nadelproblem sowie der ontologischen Struktur des dreidimensionalen Raums.</p>
+      <div class="card" id="cardHab4" style="display:none;">
+        <div class="card-header">
+          <span class="card-title">Metode 2 — 4 Keping Haberdasher (Henry Dudeney, 1902)</span>
+          <span class="card-tag">Minimum Mutlak: 4 Keping • 3 Engsel</span>
+        </div>
+        <svg id="svgHab4" class="geo-canvas" viewBox="-2.6 -0.6 5.2 3.1" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </section>
 
-    <h2>Sitasi Akademik</h2>
-    <div class="cite-box">Raviyanto, &amp; AVA. (2026). Geometri Prima: Hukum Garis Batas, Logika &quot;DAN&quot;, dan Efisiensi Ruang Tiga Dimensi dalam Kelahiran Bilangan Prima (Primzahlgeometrie). Zenodo. https://doi.org/10.5281/zenodo.25113937</div>
-  </main>
+    <section class="info-grid">
+      <div class="card">
+        <h2>Verifikasi Kekekalan Luas (Skala Segitiga Sisi 20 cm)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Keping</th>
+              <th>Bentuk</th>
+              <th>Luas (cm²)</th>
+              <th>Proporsi</th>
+            </tr>
+          </thead>
+          <tbody id="areaTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card notes">
+        <h2>Kunci Matematis Geometri Prima</h2>
+        <ul>
+          <li><strong>Kekekalan Luas Eksak:</strong> Segitiga sama sisi bersisi <em>a</em> = 20 cm memiliki luas <em>L</em> = 100√3 ≈ <strong>173,21 cm²</strong>, setara persegi bersisi <em>s</em> = 10∜3 ≈ <strong>13,16 cm</strong>.</li>
+          <li><strong>Metode 4 Pasang Kembar (8 Keping):</strong> Mempertahankan poros simetri cermin <em>x</em> = 0 dari awal hingga akhir. Ketiga ruas potong pada tiap belahan memiliki panjang identik <em>s</em>/2 ≈ <strong>6,58 cm</strong>, dan tiga sudut segitiga bertemu di dalam membentuk garis lurus (90° + 60° + 30° = 180°).</li>
+          <li><strong>Metode Haberdasher (4 Keping):</strong> Mengorbankan simetri internal keping demi mencapai batas minimum mutlak 4 poligon yang terhubung oleh 3 engsel tepi; ketiga sudut 60° melipat ke dalam (180°) sementara sudut potong 90° berbalik keluar.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>Geometri Prima — Eksplorasi Struktur Ruang 1D → 2D → 3D</span>
+      <span>Koordinat &amp; luas dihitung secara eksak di peramban (tanpa pustaka eksternal)</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const SQRT3 = Math.sqrt(3);
+      const S = Math.pow(3, 0.25); // ~1.31607401295 for triangle side = 2 (area = sqrt(3))
+      const SCALE_CM = 10; // side 2 -> 20 cm, area * 100
+
+      function rot(pt, center, angle) {
+        const dx = pt[0] - center[0];
+        const dy = pt[1] - center[1];
+        const c = Math.cos(angle);
+        const s = Math.sin(angle);
+        return [center[0] + dx * c - dy * s, center[1] + dx * s + dy * c];
+      }
+
+      function add(p, v) { return [p[0] + v[0], p[1] + v[1]]; }
+      function sub(p, q) { return [p[0] - q[0], p[1] - q[1]]; }
+      function mirrorX(pt) { return [-pt[0], pt[1]]; }
+
+      function polygonArea(pts) {
+        let sum = 0;
+        for (let i = 0; i < pts.length; i++) {
+          const j = (i + 1) % pts.length;
+          sum += pts[i][0] * pts[j][1] - pts[j][0] * pts[i][1];
+        }
+        return Math.abs(sum) / 2;
+      }
+
+      function centroid(pts) {
+        let cx = 0, cy = 0;
+        for (const p of pts) { cx += p[0]; cy += p[1]; }
+        return [cx / pts.length, cy / pts.length];
+      }
+
+      // =========================================================
+      // 1. EXACT 8-PIECE (4-PAIR BILATERAL SYMMETRICAL) MODEL
+      // =========================================================
+      const y0 = Math.sqrt(SQRT3 - 1) / 2;
+      const y1 = SQRT3 / 2 + y0;
+      const O = [0, 0];
+      const A = [1, 0];
+      const B = [0, SQRT3];
+      const M1 = [0.5, 0];
+      const M2 = [0.5, SQRT3 / 2];
+      const Q0 = [0, y0];
+      const Q1 = [0, y1];
+
+      const ux = 0.5 / (S / 2);
+      const uy = -y0 / (S / 2);
+      const tR = (-SQRT3 / 2) * uy;
+      const R = [tR * ux, y1 + tR * uy];
+
+      const angCurrent = Math.atan2(y0, -0.5);
+      const dTheta = Math.PI / 2 - angCurrent;
+
+      // Center display vertically around y = 0.85
+      const Y_OFF = 0.25;
+
+      function getSym8Pieces(t) {
+        // Smooth ease-in-out
+        const u = t * t * (3 - 2 * t);
+
+        // Anchor 2R: rotates by u * dTheta around M1, translates M1 -> (0, S/2)
+        const targetM1 = [0, S / 2];
+        const shiftAnchor = sub(targetM1, M1);
+
+        function map2R(pt) {
+          const p = rot(pt, M1, u * dTheta);
+          return [p[0] + u * shiftAnchor[0], p[1] + u * shiftAnchor[1] + Y_OFF];
+        }
+
+        // Piece 3R (O, M1, Q0): rotates +u*PI around M1, then map2R
+        function map3R(pt) {
+          const p1 = rot(pt, M1, u * Math.PI);
+          return map2R(p1);
+        }
+
+        // Piece 4R (B, Q1, M2): rotates -u*PI around M2, then map2R
+        function map4R(pt) {
+          const p1 = rot(pt, M2, -u * Math.PI);
+          return map2R(p1);
+        }
+
+        // Piece 1R (Q0, Q1, R): rotates by u * dTheta around M1, translates so R -> (S/2, 0)
+        const R_rotFull = rot(R, M1, dTheta);
+        const shift1RFull = sub([S / 2, 0], R_rotFull);
+        function map1R(pt) {
+          const p = rot(pt, M1, u * dTheta);
+          return [p[0] + u * shift1RFull[0], p[1] + u * shift1RFull[1] + Y_OFF];
+        }
+
+        const p1R = [Q0, Q1, R].map(map1R);
+        const p2R = [Q0, M1, A, M2, R].map(map2R);
+        const p3R = [O, M1, Q0].map(map3R);
+        const p4R = [B, Q1, M2].map(map4R);
+
+        const p1L = p1R.map(mirrorX).reverse();
+        const p2L = p2R.map(mirrorX).reverse();
+        const p3L = p3R.map(mirrorX).reverse();
+        const p4L = p4R.map(mirrorX).reverse();
+
+        return [
+          { id: "1K", name: "Pasang 1 (1K & 1R)", shape: "Segitiga siku-siku", pts: p1L, color: "#38bdf8", pairArea: polygonArea(p1L) * 2 },
+          { id: "1R", name: "Pasang 1 (1K & 1R)", shape: "Segitiga siku-siku", pts: p1R, color: "#0284c7", skipTable: true },
+          { id: "2K", name: "Pasang 2 (2K & 2R)", shape: "Segilima (jangkar)", pts: p2L, color: "#fbbf24", pairArea: polygonArea(p2L) * 2 },
+          { id: "2R", name: "Pasang 2 (2K & 2R)", shape: "Segilima (jangkar)", pts: p2R, color: "#f59e0b", skipTable: true },
+          { id: "3K", name: "Pasang 3 (3K & 3R)", shape: "Segitiga siku-siku kecil", pts: p3L, color: "#34d399", pairArea: polygonArea(p3L) * 2 },
+          { id: "3R", name: "Pasang 3 (3K & 3R)", shape: "Segitiga siku-siku kecil", pts: p3R, color: "#10b981", skipTable: true },
+          { id: "4K", name: "Pasang 4 (4K & 4R)", shape: "Segitiga tumpul puncak", pts: p4L, color: "#fb7185", pairArea: polygonArea(p4L) * 2 },
+          { id: "4R", name: "Pasang 4 (4K & 4R)", shape: "Segitiga tumpul puncak", pts: p4R, color: "#f43f5e", skipTable: true }
+        ];
+      }
+
+      // =========================================================
+      // 2. EXACT 4-PIECE HABERDASHER (DUDENEY 1902) MODEL
+      // =========================================================
+      const dxB = Math.sqrt(SQRT3 - 0.75);
+      const xB1 = 0.5 - dxB;
+      const Pb1 = [xB1, 0];
+      const Pb2 = [xB1 + 1.0, 0];
+      const ML = [-0.5, SQRT3 / 2];
+      const MR = [0.5, SQRT3 / 2];
+      const TOP = [0, SQRT3];
+      const BL = [-1, 0];
+      const BR = [1, 0];
+
+      const udx = (MR[0] - Pb1[0]) / S;
+      const udy = (MR[1] - Pb1[1]) / S;
+      function projDiag(pt) {
+        const t = (pt[0] - Pb1[0]) * udx + (pt[1] - Pb1[1]) * udy;
+        return [Pb1[0] + t * udx, Pb1[1] + t * udy];
+      }
+      const F_left = projDiag(ML);
+      const F_right = projDiag(Pb2);
+      const angTopHab = Math.atan2(MR[1] - F_right[1], MR[0] - F_right[0]);
+
+      function getHab4Pieces(t) {
+        const u = t * t * (3 - 2 * t);
+
+        // Piece 4 is base anchor; rotates slightly by -u * angTopHab and centers nicely
+        const centerAnchor = [0.2, 0.45];
+        const targetCenter = [-0.15, 0.75];
+        function orientWorld(pt) {
+          const p = rot(pt, F_right, -u * angTopHab);
+          return [
+            p[0] + u * (targetCenter[0] - centerAnchor[0]),
+            p[1] + u * (targetCenter[1] - centerAnchor[1]) + Y_OFF
+          ];
+        }
+
+        // Piece 4: [MR, F_right, Pb2, BR]
+        const p4Raw = [MR, F_right, Pb2, BR];
+
+        // Piece 1: [TOP, ML, F_left, MR] rotates -u * PI around MR
+        const p1Raw = [TOP, ML, F_left, MR].map(p => rot(p, MR, -u * Math.PI));
+
+        // Piece 2: [ML, BL, Pb1, F_left] rotates -u * PI around MR, then -u * PI around moved ML
+        const mlMoved = rot(ML, MR, -u * Math.PI);
+        const p2Raw = [ML, BL, Pb1, F_left]
+          .map(p => rot(p, MR, -u * Math.PI))
+          .map(p => rot(p, mlMoved, -u * Math.PI));
+
+        // Piece 3: [Pb1, Pb2, F_right] rotates +u * PI around Pb2
+        const p3Raw = [Pb1, Pb2, F_right].map(p => rot(p, Pb2, u * Math.PI));
+
+        const h1 = orientWorld(MR);
+        const h2 = orientWorld(mlMoved);
+        const h3 = orientWorld(Pb2);
+
+        const pieces = [
+          { id: "Keping 1", name: "Keping 1 (Puncak)", shape: "Segiempat (sudut 60° + 90°)", pts: p1Raw.map(orientWorld), color: "#fbbf24" },
+          { id: "Keping 2", name: "Keping 2 (Kiri-Bawah)", shape: "Segiempat (sudut 60° + 90°)", pts: p2Raw.map(orientWorld), color: "#38bdf8" },
+          { id: "Keping 3", name: "Keping 3 (Tengah-Alas)", shape: "Segitiga siku-siku kecil", pts: p3Raw.map(orientWorld), color: "#34d399" },
+          { id: "Keping 4", name: "Keping 4 (Kanan-Bawah)", shape: "Segiempat (sudut 60° + 90°)", pts: p4Raw.map(orientWorld), color: "#fb7185" }
+        ];
+        pieces.forEach(p => { p.pairArea = polygonArea(p.pts); });
+        return { pieces, hinges: [
+          { label: "Engsel B", pt: h1 },
+          { label: "Engsel A", pt: h2 },
+          { label: "Engsel C", pt: h3 }
+        ]};
+      }
+
+      // =========================================================
+      // 3. SVG RENDERING & UI STATE
+      // =========================================================
+      const svgSym8 = document.getElementById("svgSym8");
+      const svgHab4 = document.getElementById("svgHab4");
+      const tSlider = document.getElementById("tSlider");
+      const tLabel = document.getElementById("tLabel");
+      const areaTableBody = document.getElementById("areaTableBody");
+      const chkGrid = document.getElementById("chkGrid");
+      const chkAxis = document.getElementById("chkAxis");
+      const chkLabels = document.getElementById("chkLabels");
+
+      let currentMode = "sym8";
+      let animId = null;
+      let animDir = 1;
+
+      function toSvgY(y) { return -y + 2.2; }
+
+      function renderGrid(svg) {
+        if (!chkGrid.checked) return "";
+        let lines = '<g stroke="var(--grid-minor)" stroke-width="0.01">';
+        for (let x = -2.5; x <= 2.5; x += 0.25) {
+          lines += `<line x1="${x}" y1="-0.6" x2="${x}" y2="2.5" />`;
+        }
+        for (let y = -0.5; y <= 2.5; y += 0.25) {
+          lines += `<line x1="-2.6" y1="${y}" x2="2.6" y2="${y}" />`;
+        }
+        lines += "</g>";
+        return lines;
+      }
+
+      function renderSym8(t) {
+        const pieces = getSym8Pieces(t);
+        let html = renderGrid(svgSym8);
+
+        for (const p of pieces) {
+          const ptsStr = p.pts.map(pt => `${pt[0].toFixed(5)},${toSvgY(pt[1]).toFixed(5)}`).join(" ");
+          html += `<polygon points="${ptsStr}" fill="${p.color}" fill-opacity="0.88" stroke="#0f172a" stroke-width="0.022" stroke-linejoin="round" />`;
+          if (chkLabels.checked) {
+            const c = centroid(p.pts);
+            html += `<text x="${c[0].toFixed(4)}" y="${toSvgY(c[1]).toFixed(4)}" font-size="0.11" font-weight="700" fill="#0f172a" text-anchor="middle" dominant-baseline="central">${p.id}</text>`;
+          }
+        }
+
+        if (chkAxis.checked) {
+          html += `<line x1="0" y1="-0.4" x2="0" y2="2.3" stroke="var(--axis)" stroke-width="0.022" stroke-dasharray="0.07,0.05" />`;
+          html += `<text x="0.06" y="-0.25" font-size="0.10" font-weight="700" fill="var(--axis)">Poros Cermin (x = 0)</text>`;
+        }
+
+        svgSym8.innerHTML = html;
+        return pieces;
+      }
+
+      function renderHab4(t) {
+        const { pieces, hinges } = getHab4Pieces(t);
+        let html = renderGrid(svgHab4);
+
+        for (const p of pieces) {
+          const ptsStr = p.pts.map(pt => `${pt[0].toFixed(5)},${toSvgY(pt[1]).toFixed(5)}`).join(" ");
+          html += `<polygon points="${ptsStr}" fill="${p.color}" fill-opacity="0.88" stroke="#0f172a" stroke-width="0.022" stroke-linejoin="round" />`;
+          if (chkLabels.checked) {
+            const c = centroid(p.pts);
+            html += `<text x="${c[0].toFixed(4)}" y="${toSvgY(c[1]).toFixed(4)}" font-size="0.10" font-weight="700" fill="#0f172a" text-anchor="middle" dominant-baseline="central">${p.id}</text>`;
+          }
+        }
+
+        if (chkAxis.checked) {
+          for (const h of hinges) {
+            html += `<circle cx="${h.pt[0].toFixed(4)}" cy="${toSvgY(h.pt[1]).toFixed(4)}" r="0.048" fill="#ffffff" stroke="#0f172a" stroke-width="0.02" />`;
+          }
+        }
+
+        svgHab4.innerHTML = html;
+        return pieces;
+      }
+
+      function updateTable(pieces) {
+        const totalArea = SQRT3 * 100; // 173.20508 cm^2
+        let rows = "";
+        let sumCm2 = 0;
+
+        for (const p of pieces) {
+          if (p.skipTable) continue;
+          const areaCm2 = p.pairArea * 100;
+          sumCm2 += areaCm2;
+          const pct = (areaCm2 / totalArea) * 100;
+          rows += `
+            <tr>
+              <td><span class="swatch" style="background:${p.color}"></span><strong>${p.name}</strong></td>
+              <td>${p.shape}</td>
+              <td>${areaCm2.toFixed(2)} cm²</td>
+              <td>${pct.toFixed(2)}%</td>
+            </tr>
+          `;
+        }
+        rows += `
+          <tr>
+            <td colspan="2"><strong>Total Luas (Konstan di Semua t)</strong></td>
+            <td><strong>${sumCm2.toFixed(2)} cm²</strong></td>
+            <td><strong>100.00%</strong></td>
+          </tr>
+        `;
+        areaTableBody.innerHTML = rows;
+      }
+
+      function renderAll() {
+        const t = parseFloat(tSlider.value);
+        const stateText = t === 0 ? "Segitiga 60°" : t === 1 ? "Persegi 90°" : "Transisi";
+        tLabel.textContent = `Transisi t = ${t.toFixed(2)} (${stateText})`;
+
+        const pSym = renderSym8(t);
+        const pHab = renderHab4(t);
+        updateTable(currentMode === "hab4" ? pHab : pSym);
+      }
+
+      // Mode switching
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentMode = btn.dataset.mode;
+
+          const grid = document.getElementById("canvasGrid");
+          const cSym = document.getElementById("cardSym8");
+          const cHab = document.getElementById("cardHab4");
+
+          if (currentMode === "sym8") {
+            grid.classList.remove("dual");
+            cSym.style.display = "block";
+            cHab.style.display = "none";
+          } else if (currentMode === "hab4") {
+            grid.classList.remove("dual");
+            cSym.style.display = "none";
+            cHab.style.display = "block";
+          } else {
+            grid.classList.add("dual");
+            cSym.style.display = "block";
+            cHab.style.display = "block";
+          }
+          renderAll();
+        });
+      });
+
+      tSlider.addEventListener("input", () => {
+        if (animId) stopAnim();
+        renderAll();
+      });
+
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (animId) stopAnim();
+          tSlider.value = btn.dataset.t;
+          renderAll();
+        });
+      });
+
+      const playBtn = document.getElementById("playBtn");
+      function stopAnim() {
+        cancelAnimationFrame(animId);
+        animId = null;
+        playBtn.textContent = "▶ Putar";
+      }
+
+      playBtn.addEventListener("click", () => {
+        if (animId) {
+          stopAnim();
+          return;
+        }
+        playBtn.textContent = "⏸ Jeda";
+        let val = parseFloat(tSlider.value);
+        if (val >= 1) animDir = -1;
+        if (val <= 0) animDir = 1;
+
+        function step() {
+          val += animDir * 0.008;
+          if (val >= 1) { val = 1; animDir = -1; }
+          if (val <= 0) { val = 0; animDir = 1; }
+          tSlider.value = val.toFixed(3);
+          renderAll();
+          animId = requestAnimationFrame(step);
+        }
+        animId = requestAnimationFrame(step);
+      });
+
+      [chkGrid, chkAxis, chkLabels].forEach(el => el.addEventListener("change", renderAll));
+
+      // Theme toggle
+      const themeBtn = document.getElementById("themeBtn");
+      themeBtn.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        themeBtn.textContent = isDark ? "☀ Mode Terang" : "🌙 Mode Gelap";
+      });
+
+      // Export SVG
+      document.getElementById("exportSvgBtn").addEventListener("click", () => {
+        const targetSvg = currentMode === "hab4" ? svgHab4 : svgSym8;
+        const serializer = new XMLSerializer();
+        const source = serializer.serializeToString(targetSvg);
+        const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `geometri-prima-${currentMode}-t${parseFloat(tSlider.value).toFixed(2)}.svg`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      renderAll();
+    })();
+  </script>
 </body>
 </html>
