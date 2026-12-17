@@ -1,0 +1,590 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=teal!70!black,
+  urlcolor=blue!70!black,
+  pdftitle={Balanced Ternary Mirror Symmetry in Geometric Dissections},
+  pdfauthor={Raviyanto}
+}
+
+% Color palette for crisp diagrams
+\definecolor{slate}{HTML}{0F172A}
+\definecolor{axisred}{HTML}{DC2626}
+\definecolor{skyL}{HTML}{BAE6FD}
+\definecolor{skyR}{HTML}{7DD3FC}
+\definecolor{goldL}{HTML}{FDE68A}
+\definecolor{goldR}{HTML}{FCD34D}
+\definecolor{violetL}{HTML}{E9D5FF}
+\definecolor{violetR}{HTML}{D8B4FE}
+\definecolor{orangeL}{HTML}{FED7AA}
+\definecolor{orangeR}{HTML}{FDBA74}
+\definecolor{mintL}{HTML}{A7F3D0}
+\definecolor{mintR}{HTML}{6EE7B7}
+\definecolor{roseL}{HTML}{FECDD3}
+\definecolor{roseR}{HTML}{FDA4AF}
+\definecolor{tealFill}{HTML}{CCFBF1}
+\definecolor{amberFill}{HTML}{FEF3C7}
+\definecolor{blueFill}{HTML}{DBEAFE}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Balanced Ternary Mirror Symmetry in Geometric Dissections:\\
+Exact 8-Piece and 12-Triangle Triangle-to-Square Constructions\\
+and the 6-Pyramid Cube Decomposition}}
+
+\author{Raviyanto\thanks{Independent Researcher, Geometri Prima Project, Indonesia. Interactive computational laboratory: \url{https://raviyanto.github.io/geometri-prima/}. Associated dataset/archive: DOI \texttt{10.5281/zenodo.25113937}.}}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Classical minimal-piece geometric dissections between polygons of different rotational orders—most notably Henry Dudeney's 4-piece hinged dissection of an equilateral triangle into a square—achieve piece minimality by breaking bilateral mirror symmetry. In this paper, we formulate a unified symmetry-preserving framework grounded in balanced ternary (signed trinary) polarity $\mathbb{T} = \{-1, 0, +1\}$, where the neutral element $0$ serves as an invariant mirror pivot separating twin polarities $-1$ and $+1$. First, we establish an algebraic obstruction proving that no finite dissection whose cut lengths lie in the triangular-lattice field $\mathbb{Q}(\sqrt{3})$ can assemble an equal-area square, forcing any exact transition into the quartic extension $\mathbb{Q}(3^{1/4})$. Second, we construct an exact bilateral 8-piece (4-pair) rigid dissection of an equilateral triangle into a square that preserves the mirror axis $x=0$ throughout the transformation, proving that all three internal cut segments in each half share the identical length $s/2$ (half the square's side) and that three original triangle angles meet internally to form a straight line ($90^\circ + 60^\circ + 30^\circ = 180^\circ$). Third, by subdividing the sole non-triangular pair along two segments radiating from the base midpoint, we obtain a pure-triangular 12-piece (6-pair) mirror-symmetric dissection exhibiting an exact four-quarter ($4 \times \frac{1}{4}$) area partition: one quarter forms a $45^\circ\text{--}45^\circ\text{--}90^\circ$ isosceles right triangle, one quarter forms a $30^\circ\text{--}60^\circ\text{--}90^\circ$ right triangle, and the remaining two quarters consist of conjugate irrational pairs whose radical terms cancel exactly, accompanied by a $3^{1/4}$-scale similarity between two right-triangular pairs. Finally, we connect this 2D structure to the 3D balanced ternary lattice $\mathbb{T}^3$ ($3^3 = 27$ cells), whose six unit-weight normal vectors generate the 6-pyramid cube decomposition ($V_{\mathrm{sphere}} = \pi V_{\mathrm{pyr}}$) and the central gnomonic map from the sphere to the cube. All constructions are verified symbolically and interactively via a zero-dependency web laboratory.
+
+\medskip
+\noindent\textbf{MSC 2020:} 52B45, 51M20, 11A63.\\
+\noindent\textbf{Keywords:} geometric dissection, bilateral mirror symmetry, balanced ternary, Haberdasher's puzzle, equilateral triangle to square, 6-pyramid cube decomposition, gnomonic projection.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+By the Bolyai--Gerwien theorem~\cite{Bolyai1832,Gerwien1833}, any two simple polygons of equal area are equidecomposable by finitely many straight-line cuts and rigid Euclidean motions. Among all such equidecompositions, the transition between the regular $3$-gon (equilateral triangle, interior angle $60^\circ$) and the regular $4$-gon (square, interior angle $90^\circ$) occupies a distinguished place. In 1902, Henry Ernest Dudeney introduced the celebrated \emph{Haberdasher's Puzzle}~\cite{Dudeney1907,Frederickson1997}, demonstrating a 4-piece hinged dissection that transforms an equilateral triangle into a square via a continuous kinematic chain.
+
+While the 4-piece solution is widely believed to be minimal in piece count, it achieves this economy at a structural cost: its primary oblique cut breaks the bilateral mirror symmetry of the equilateral triangle. For geometric frameworks in which a central mirror axis is treated as an invariant structural law rather than a disposable convenience, a natural question arises:
+\begin{quote}
+\emph{Can an equilateral triangle be dissected into a square using strictly rigid motions while preserving exact bilateral mirror symmetry across $x=0$—and if so, can every piece be reduced to a pure triangle with closed-form algebraic invariants?}
+\end{quote}
+
+We answer both questions affirmatively within a broader organizational framework called \emph{Geometri Prima} (Prime Geometry), anchored in the balanced ternary (signed trinary) alphabet $\mathbb{T} = \{-1, 0, +1\}$~\cite{Knuth1997}. Unlike binary polarity $\{0,1\}$, which lacks an intrinsic neutral pivot, balanced ternary embeds reflection symmetry directly into its primitive symbols: the element $0$ represents an invariant mirror center or axis, while $-1$ and $+1$ represent twin mirrored states exchanged by the involution $\mathcal{M}: x \mapsto -x$.
+
+This study also reflects a shift in contemporary mathematical exploration highlighted by Leykekhman~\cite{Leykekhman2026}, who notes that computer-assisted verification and the exploration of alternative structural or axiomatic viewpoints—combined with accessible, interactive visual laboratories—offer fertile ground for modern mathematical inquiry. In line with that methodology, every coordinate, cut length, angle identity, and area ratio proved analytically in this paper is independently reproduced in an open-source, zero-dependency browser laboratory~\cite{RaviyantoLab}.
+
+The paper is organized as follows. Section~\ref{sec:ternary} formalizes the balanced ternary mirror space $\mathbb{T}^n$, its dimensional cell count $3^n$, and the prime residue mirror law $6k \pm 1$. Section~\ref{sec:obstruction} proves the algebraic obstruction preventing finite $\mathbb{Q}(\sqrt{3})$ triangular-grid dissections from forming an equal-area square. Section~\ref{sec:8piece} constructs and proves the exact 8-piece (4-pair) bilateral dissection. Section~\ref{sec:12tri} refines this construction into 12 pure triangles (6 pairs), proving the exact four-quarter ($4 \times \frac{1}{4}$) area partition and hidden similarity invariants. Section~\ref{sec:3d} extends the $\mathbb{T}^n$ mirror hierarchy to 3D via the 6-pyramid cube decomposition and gnomonic projection. Section~\ref{sec:comp} documents the computational verification suite, and Section~\ref{sec:conc} summarizes open directions.
+
+\section{Balanced Ternary Mirror Algebra and Prime Residues}
+\label{sec:ternary}
+
+\begin{definition}[Balanced Ternary Mirror Alphabet and Space]
+Let $\mathbb{T} = \{-1, 0, +1\}$ equipped with the mirror involution $\mathcal{M}: \mathbb{T} \to \mathbb{T}$ defined by $\mathcal{M}(d) = -d$. For any integer dimension $n \ge 0$, the $n$-dimensional balanced ternary mirror space is the Cartesian product $\mathbb{T}^n$ with coordinate-wise reflection $\mathcal{M}_n(d_1,\dots,d_n) = (-d_1,\dots,-d_n)$ and Hamming weight (support size) $w(\mathbf{d}) = |\{i \in \{1,\dots,n\} : d_i \neq 0\}|$.
+\end{definition}
+
+Every integer $m \in \mathbb{Z}$ admits a unique finite balanced ternary expansion $m = \sum_{k \ge 0} d_k 3^k$ with $d_k \in \mathbb{T}$, under which arithmetic negation is purely a mirror reflection of digits: $-m = \sum_{k \ge 0} \mathcal{M}(d_k) 3^k$~\cite{Knuth1997}. Geometrically, the elements of $\mathbb{T}^n$ correspond bijectively to the nonempty faces of the $n$-dimensional hypercube $[-1,1]^n$ together with its central origin $\mathbf{0}$.
+
+\begin{proposition}[Dimensional Mirror Decomposition of $\mathbb{T}^n$]
+\label{prop:tn}
+For every $n \ge 0$, the cardinality $|\mathbb{T}^n| = 3^n$ partitions by Hamming weight $k = w(\mathbf{d})$ as
+\begin{equation}
+\label{eq:tn_decomp}
+3^n = \sum_{k=0}^{n} \binom{n}{k} 2^k,
+\end{equation}
+where $k=0$ yields the unique invariant mirror center $\mathbf{0}$, and each stratum $k \ge 1$ consists of $\binom{n}{k}2^{k-1}$ antipodal mirror pairs $\{\mathbf{d}, -\mathbf{d}\}$. In particular:
+\begin{itemize}
+  \item $n=0$: $3^0 = 1$ (origin).
+  \item $n=1$: $3^1 = 1 + 2$ (pivot $0$ and twin poles $\pm 1$).
+  \item $n=2$: $3^2 = 1 + 4 + 4$ (center, $4$ edge midpoints, $4$ vertices).
+  \item $n=3$: $3^3 = 1 + 6 + 12 + 8$ (center $O$, $6$ face normals $\pm\mathbf{e}_i$, $12$ edges, $8$ vertices).
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+To choose a vector $\mathbf{d} \in \mathbb{T}^n$ with exactly $k$ nonzero entries, there are $\binom{n}{k}$ choices of support positions and $2^k$ sign assignments in $\{-1,+1\}^k$. Summing over $k=0,\dots,n$ gives $(1+2)^n = 3^n$ by the binomial theorem. For $k \ge 1$, $\mathbf{d} \neq -\mathbf{d}$, so $\mathcal{M}_n$ acts freely with orbits of size $2$.
+\end{proof}
+
+A striking arithmetic parallel links this trinary mirror principle to the distribution of prime numbers.
+
+\begin{proposition}[Prime Mirror Congruence]
+\label{prop:prime}
+Every prime number $p > 3$ satisfies $p \equiv d \pmod{6}$ for a unique $d \in \{-1, +1\}$; equivalently, every prime $p > 3$ takes the form $p = 6k + d$ ($k \in \mathbb{Z}_{\ge 1}$, $d \in \{-1,+1\}$).
+\end{proposition}
+
+\begin{proof}
+Any integer $n \equiv 0, 2, 4 \pmod{6}$ is divisible by $2$, and any $n \equiv 0, 3 \pmod{6}$ is divisible by $3$. Hence any integer coprime to $6$—in particular every prime $p > 3$—must satisfy $p \equiv 1$ or $p \equiv 5 \equiv -1 \pmod{6}$.
+\end{proof}
+
+Thus, beyond the two foundational primes $2$ and $3$, all primes occupy mirrored positions $-1$ and $+1$ flanking multiples of $6$, mirroring the six unit-weight normal directions ($k=1$ stratum of $\mathbb{T}^3$) that govern the 3D cube decomposition in Section~\ref{sec:3d}.
+
+\section{Algebraic Obstruction in Triangular-Lattice Dissections}
+\label{sec:obstruction}
+
+Before constructing a mirror-symmetric triangle-to-square dissection, we establish why naive symmetric subdivisions aligned exclusively with the equilateral triangle's $30^\circ/60^\circ/90^\circ$ lattice (such as dividing an equilateral triangle into $4, 9, 16, \dots, m^2$ congruent sub-triangles) can never assemble an exact square, regardless of how many pieces are used.
+
+\begin{theorem}[Quadratic Field Obstruction]
+\label{thm:obstruction}
+Let $T$ be an equilateral triangle of rational side length $a \in \mathbb{Q}_{>0}$. No finite dissection of $T$ whose assembled outer boundary has side length $s \in \mathbb{Q}(\sqrt{3}) = \{u + v\sqrt{3} : u, v \in \mathbb{Q}\}$ can form a square of area equal to $\mathrm{Area}(T)$.
+\end{theorem}
+
+\begin{proof}
+The area of $T$ is $\mathrm{Area}(T) = \frac{a^2}{4}\sqrt{3} = q\sqrt{3}$ with $q = a^2/4 \in \mathbb{Q}_{>0}$. Suppose for contradiction that an equal-area square has side length $s = u + v\sqrt{3}$ with $u, v \in \mathbb{Q}$. Squaring $s$ yields
+\begin{equation}
+s^2 = (u^2 + 3v^2) + 2uv\sqrt{3}.
+\end{equation}
+Since $1$ and $\sqrt{3}$ are linearly independent over $\mathbb{Q}$, the equality $s^2 = q\sqrt{3}$ forces
+\begin{equation}
+u^2 + 3v^2 = 0 \qquad \text{and} \qquad 2uv = q.
+\end{equation}
+Over $\mathbb{Q}$, $u^2 + 3v^2 = 0$ implies $u = v = 0$, contradicting $2uv = q > 0$. Therefore $s = \frac{a}{2}3^{1/4} \notin \mathbb{Q}(\sqrt{3})$, and any exact triangle-to-square dissection must introduce cut lengths generating the quartic field extension $\mathbb{Q}(3^{1/4})$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:obstruction} clarifies why bilateral mirror symmetry alone does not obstruct the transition: the obstruction lies in restricting cut directions to the $\mathbb{Q}(\sqrt{3})$ lattice, not in preserving the reflection axis $x = 0$. Once an oblique cut of length proportional to $3^{1/4}$ is introduced on one half and mirrored to the opposite half, exact closure becomes possible.
+\end{remark}
+
+\section{Exact 8-Piece (4-Pair) Mirror-Symmetric Dissection}
+\label{sec:8piece}
+
+Without loss of generality, let $T$ be the equilateral triangle of side length $a = 2$ centered symmetrically about the vertical mirror axis $x = 0$, with vertices $(-1,0)$, $(1,0)$, and $B = (0, \sqrt{3})$. Its total area is $L = \sqrt{3}$, so the target equal-area square has side length
+\begin{equation}
+s = 3^{1/4} \approx 1.316074013.
+\end{equation}
+Split $T$ along its mirror axis $x = 0$ into two congruent $30^\circ\text{--}60^\circ\text{--}90^\circ$ right triangles: the right half $T^+ = \triangle OAB$ with $O=(0,0)$, $A=(1,0)$, $B=(0,\sqrt{3})$, and its mirror image $T^- = \mathcal{M}_x(T^+)$ under $\mathcal{M}_x(x,y) = (-x, y)$.
+
+To express all coordinates in minimal closed form, define the single radical constant
+\begin{equation}
+\label{eq:alpha}
+\alpha := \sqrt{\sqrt{3} - 1} \approx 0.855599677,
+\end{equation}
+which immediately satisfies the fundamental identity
+\begin{equation}
+\label{eq:alpha_id}
+1 + \alpha^2 = \sqrt{3} = s^2.
+\end{equation}
+
+On the right half $T^+$, define the five cut-defining points:
+\begin{align}
+M_1 &= \left(\tfrac{1}{2},\, 0\right), &
+M_2 &= \left(\tfrac{1}{2},\, \tfrac{\sqrt{3}}{2}\right), \label{eq:midpts}\\
+Q_0 &= \left(0,\, \tfrac{\alpha}{2}\right), &
+Q_1 &= \left(0,\, \tfrac{\sqrt{3} + \alpha}{2}\right), &
+R   &= \left(\tfrac{\alpha}{2},\, \tfrac{1 + \alpha}{2}\right). \label{eq:qpts}
+\end{align}
+Note that $M_1$ is the midpoint of $OA$, $M_2$ is the midpoint of $AB$, and $Q_0, Q_1$ lie on the interior of the mirror segment $OB$ since $0 < \frac{\alpha}{2} < \frac{\sqrt{3}+\alpha}{2} < \sqrt{3}$ (numerically $0 < 0.4278 < 1.2938 < 1.7321$).
+
+\begin{theorem}[Equal-Length Cut Identity and Orthogonality]
+\label{thm:cuts}
+For the points defined in \eqref{eq:midpts}--\eqref{eq:qpts}:
+\begin{enumerate}
+  \item The three internal cut segments $Q_0 M_1$, $Q_1 M_2$, and $Q_0 R$ have identical Euclidean length equal to half the target square's side:
+  \begin{equation}
+  |Q_0 M_1| = |Q_1 M_2| = |Q_0 R| = \frac{s}{2} = \frac{3^{1/4}}{2}.
+  \end{equation}
+  \item The segments $Q_0 M_1$ and $Q_1 M_2$ are parallel, and $Q_0 R$ is strictly orthogonal to both.
+  \item The point $R$ lies strictly in the interior of the segment $Q_1 M_2$, dividing it into lengths
+  \begin{equation}
+  |Q_1 R| = \frac{3^{1/4}\,\alpha}{2} \approx 0.563016, \qquad
+  |R M_2| = \frac{3^{1/4}(1-\alpha)}{2} \approx 0.095021.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Compute the displacement vectors directly:
+\begin{equation}
+\overrightarrow{Q_0 M_1} = \left(\tfrac{1}{2},\, -\tfrac{\alpha}{2}\right), \qquad
+\overrightarrow{Q_1 M_2} = \left(\tfrac{1}{2},\, -\tfrac{\alpha}{2}\right), \qquad
+\overrightarrow{Q_0 R} = \left(\tfrac{\alpha}{2},\, \tfrac{1}{2}\right).
+\end{equation}
+Clearly $\overrightarrow{Q_0 M_1} = \overrightarrow{Q_1 M_2}$, proving parallelism and equal length. Moreover, $\overrightarrow{Q_0 R}$ is the exact $+90^\circ$ rotation of $\overrightarrow{Q_0 M_1}$, so $\overrightarrow{Q_0 R} \cdot \overrightarrow{Q_0 M_1} = 0$ and by~\eqref{eq:alpha_id}:
+\begin{equation}
+|Q_0 M_1| = |Q_1 M_2| = |Q_0 R| = \frac{\sqrt{1 + \alpha^2}}{2} = \frac{3^{1/4}}{2} = \frac{s}{2}.
+\end{equation}
+Next, consider $\overrightarrow{Q_1 R} = \left(\frac{\alpha}{2},\, \frac{1-\sqrt{3}}{2}\right) = \left(\frac{\alpha}{2},\, -\frac{\alpha^2}{2}\right) = \alpha \left(\frac{1}{2},\, -\frac{\alpha}{2}\right) = \alpha\,\overrightarrow{Q_1 M_2}$. Because $0 < \alpha < 1$, $R$ lies strictly on the open segment $Q_1 M_2$ with $|Q_1 R| = \alpha |Q_1 M_2| = \frac{3^{1/4}\alpha}{2}$ and $|R M_2| = (1-\alpha)|Q_1 M_2| = \frac{3^{1/4}(1-\alpha)}{2}$.
+\end{proof}
+
+Cutting $T^+$ along the three segments $Q_0 M_1$, $Q_1 M_2$, and $Q_0 R$ partitions $T^+$ into four polygons:
+\begin{itemize}
+  \item $P_{1R} = \triangle Q_0 Q_1 R$ (right triangle at $R$),
+  \item $P_{2R} = Q_0 M_1 A M_2 R$ (convex anchor pentagon with right angles at $Q_0$ and $R$),
+  \item $P_{3R} = \triangle O M_1 Q_0$ (small right triangle at $O$),
+  \item $P_{4R} = \triangle B Q_1 M_2$ (obtuse apex triangle).
+\end{itemize}
+Reflecting these cuts across $x = 0$ gives the four twin polygons $P_{1K}, P_{2K}, P_{3K}, P_{4K}$ in $T^-$, totaling $8$ pieces ($4$ symmetric pairs).
+
+\begin{theorem}[Rigid Mirror-Symmetric Assembly into the Square]
+\label{thm:assembly}
+Let $\theta_0 = \operatorname{atan2}(\alpha, -1)$ and $\Delta\theta = \frac{\pi}{2} - \theta_0$, and define the global rigid isometry $\mathcal{G}(p) = \mathrm{Rot}_{M_1,\Delta\theta}(p) + (0, s/2) - M_1$ on $\mathbb{R}^2$. Under the four rigid motions on $T^+$:
+\begin{align}
+\Phi_{2R}(p) &= \mathcal{G}(p), &
+\Phi_{3R}(p) &= \mathcal{G}\bigl(\mathrm{Rot}_{M_1,\pi}(p)\bigr), \\
+\Phi_{4R}(p) &= \mathcal{G}\bigl(\mathrm{Rot}_{M_2,-\pi}(p)\bigr), &
+\Phi_{1R}(p) &= \mathrm{Rot}_{M_1,\Delta\theta}(p) + \bigl(\tfrac{s}{2}, 0\bigr) - \mathrm{Rot}_{M_1,\Delta\theta}(R),
+\end{align}
+the four pieces $\Phi_{1R}(P_{1R}), \dots, \Phi_{4R}(P_{4R})$ tile the closed half-square $H^+ = [0, s/2] \times [0, s]$ without overlap or gap. Mirroring each motion across $x=0$ tiles $H^- = [-s/2, 0] \times [0, s]$, assembling the exact square $[-s/2, s/2] \times [0, s]$ while preserving bilateral symmetry across $x=0$.
+\end{theorem}
+
+\begin{proof}
+By definition of $\mathcal{G}$, the midpoint $M_1$ maps to $(0, s/2)$ and the vector $\overrightarrow{M_1 Q_0} = (-1/2, \alpha/2)$ of length $s/2$ rotates to $(0, s/2)$, so $\mathcal{G}(Q_0) = (0, s)$. Because $\overrightarrow{Q_0 R}$ is the $+90^\circ$ rotation of $\overrightarrow{Q_0 M_1} = -\overrightarrow{M_1 Q_0}$, $\mathcal{G}$ maps $\overrightarrow{Q_0 R}$ horizontally to $(s/2, 0)$, giving $\mathcal{G}(R) = (s/2, s)$. Similarly, $\overrightarrow{R M_2}$ points downward along $x = s/2$, giving $\mathcal{G}(M_2) = \bigl(\tfrac{s}{2}, s - |RM_2|\bigr)$.
+
+Rotating $P_{3R}$ by $\pi$ about $M_1$ sends $O \mapsto A$ and $Q_0 \mapsto 2M_1 - Q_0$, extending segment $Q_0 M_1$ collinearly to length $s$; hence $\Phi_{3R}$ maps $Q_0 M_1$ onto the lower half of the mirror axis from $(0, s/2)$ to $(0, 0)$, with $\Phi_{3R}(O) = \mathcal{G}(A)$. Rotating $P_{4R}$ by $-\pi$ about $M_2$ sends $B \mapsto A$ and extends $R M_2$ downward along $x = s/2$ by $|Q_1 M_2| = s/2$, placing $\Phi_{4R}(Q_1) = \bigl(\tfrac{s}{2},\, |Q_1 R|\bigr)$ and $\Phi_{4R}(B) = \mathcal{G}(A)$.
+
+At the interior junction $\mathcal{G}(A)$, the three original vertices $O$, $A$, and $B$ of $T^+$ meet with interior angles
+\begin{equation}
+\angle O + \angle A + \angle B = 90^\circ + 60^\circ + 30^\circ = 180^\circ,
+\end{equation}
+forming a straight line segment from $\Phi_{3R}(Q_0) = (0,0)$ through $\mathcal{G}(A)$ to $\Phi_{4R}(Q_1) = \bigl(\tfrac{s}{2}, |Q_1 R|\bigr)$ of total length
+\begin{equation}
+|O Q_0| + |B Q_1| = \frac{\alpha}{2} + \left(\sqrt{3} - \frac{\sqrt{3}+\alpha}{2}\right) = \frac{\sqrt{3}}{2} = |Q_0 Q_1|.
+\end{equation}
+Finally, $\Phi_{1R}$ applies the exact same rotation $\Delta\theta$ as $\mathcal{G}$ (hence $P_{1R}$ is translated relative to $P_{2R}$ with zero relative rotation), mapping the right-angled vertex $R \mapsto (s/2, 0)$, leg $RQ_0$ horizontally onto $[(0,0), (s/2,0)]$, leg $RQ_1$ vertically onto $[(s/2,0), (s/2,|Q_1 R|)]$, and hypotenuse $Q_0 Q_1$ identically onto the interior $180^\circ$ junction segment. Every edge matches with exact length and orientation, and the total area equals $\frac{\sqrt{3}}{2} = \frac{s^2}{2}$. Mirroring via $\mathcal{M}_x$ closes $H^-$ along the shared axis $x=0$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \filldraw[fill=skyR, draw=slate, line width=0.6pt, line join=round] (0.0000,0.8342) -- (0.0000,2.5230) -- (0.8342,1.8092) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (0.2781,1.7221) {1R};
+  \filldraw[fill=skyL, draw=slate, line width=0.6pt, line join=round] (0.0000,0.8342) -- (0.0000,2.5230) -- (-0.8342,1.8092) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (-0.2781,1.7221) {1K};
+  \filldraw[fill=goldR, draw=slate, line width=0.6pt, line join=round] (0.0000,0.8342) -- (0.9750,0.0000) -- (1.9500,0.0000) -- (0.9750,1.6887) -- (0.8342,1.8092) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (0.9468,0.8664) {2R};
+  \filldraw[fill=goldL, draw=slate, line width=0.6pt, line join=round] (0.0000,0.8342) -- (-0.9750,0.0000) -- (-1.9500,0.0000) -- (-0.9750,1.6887) -- (-0.8342,1.8092) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (-0.9468,0.8664) {2K};
+  \filldraw[fill=mintR, draw=slate, line width=0.6pt, line join=round] (0.0000,0.0000) -- (0.9750,0.0000) -- (0.0000,0.8342) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (0.3250,0.2781) {3R};
+  \filldraw[fill=mintL, draw=slate, line width=0.6pt, line join=round] (0.0000,0.0000) -- (-0.9750,0.0000) -- (0.0000,0.8342) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (-0.3250,0.2781) {3K};
+  \filldraw[fill=roseR, draw=slate, line width=0.6pt, line join=round] (0.0000,3.3775) -- (0.0000,2.5230) -- (0.9750,1.6887) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (0.3250,2.5297) {4R};
+  \filldraw[fill=roseL, draw=slate, line width=0.6pt, line join=round] (0.0000,3.3775) -- (0.0000,2.5230) -- (-0.9750,1.6887) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (-0.3250,2.5297) {4K};
+  \fill[slate] (0.0000,0.0000) circle (1.3pt);
+  \node[below, font=\scriptsize] at (0.0000,0.0000) {$O$};
+  \fill[slate] (1.9500,0.0000) circle (1.3pt);
+  \node[below right, font=\scriptsize] at (1.9500,0.0000) {$A$};
+  \fill[slate] (0.0000,3.3775) circle (1.3pt);
+  \node[above, font=\scriptsize] at (0.0000,3.3775) {$B$};
+  \fill[slate] (0.9750,0.0000) circle (1.3pt);
+  \node[below, font=\scriptsize] at (0.9750,0.0000) {$M_1$};
+  \fill[slate] (0.9750,1.6887) circle (1.3pt);
+  \node[right, font=\scriptsize] at (0.9750,1.6887) {$M_2$};
+  \fill[slate] (0.0000,0.8342) circle (1.3pt);
+  \node[left, font=\scriptsize] at (0.0000,0.8342) {$Q_0$};
+  \fill[slate] (0.0000,2.5230) circle (1.3pt);
+  \node[left, font=\scriptsize] at (0.0000,2.5230) {$Q_1$};
+  \fill[slate] (0.8342,1.8092) circle (1.3pt);
+  \node[above right, font=\scriptsize] at (0.8342,1.8092) {$R$};
+  \draw[axisred, dashed, line width=0.8pt] (0,-0.32) -- (0,3.6975);
+  \node[below, font=\footnotesize] at (0,-0.55) {(a) Equilateral triangle ($a=2$, $t=0$)};
+  \draw[->, thick, slate] (2.45,1.6887) -- (3.35,1.6887) node[midway, above, font=\scriptsize] {rigid};
+  \node[font=\scriptsize] at (2.90,1.4387) {$x\mapsto -x$};
+  \filldraw[fill=skyR, draw=slate, line width=0.6pt, line join=round] (5.0000,0.4056) -- (6.2832,1.5035) -- (6.2832,0.4056) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (5.8554,0.7715) {1R};
+  \filldraw[fill=skyL, draw=slate, line width=0.6pt, line join=round] (5.0000,0.4056) -- (3.7168,1.5035) -- (3.7168,0.4056) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (4.1446,0.7715) {1K};
+  \filldraw[fill=goldR, draw=slate, line width=0.6pt, line join=round] (5.0000,2.9719) -- (5.0000,1.6887) -- (5.6339,0.9479) -- (6.2832,2.7866) -- (6.2832,2.9719) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (5.6400,2.2734) {2R};
+  \filldraw[fill=goldL, draw=slate, line width=0.6pt, line join=round] (5.0000,2.9719) -- (5.0000,1.6887) -- (4.3661,0.9479) -- (3.7168,2.7866) -- (3.7168,2.9719) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (4.3600,2.2734) {2K};
+  \filldraw[fill=mintR, draw=slate, line width=0.6pt, line join=round] (5.6339,0.9479) -- (5.0000,1.6887) -- (5.0000,0.4056) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (5.2113,1.0141) {3R};
+  \filldraw[fill=mintL, draw=slate, line width=0.6pt, line join=round] (4.3661,0.9479) -- (5.0000,1.6887) -- (5.0000,0.4056) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (4.7887,1.0141) {3K};
+  \filldraw[fill=roseR, draw=slate, line width=0.6pt, line join=round] (5.6339,0.9479) -- (6.2832,1.5035) -- (6.2832,2.7866) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (6.0667,1.7460) {4R};
+  \filldraw[fill=roseL, draw=slate, line width=0.6pt, line join=round] (4.3661,0.9479) -- (3.7168,1.5035) -- (3.7168,2.7866) -- cycle;
+  \node[font=\scriptsize\bfseries, text=slate] at (3.9333,1.7460) {4K};
+  \draw[axisred, dashed, line width=0.8pt] (5.0000,0.0856) -- (5.0000,3.2919);
+  \node[below, font=\footnotesize] at (5.0000,-0.55) {(b) Square ($s=3^{1/4}$, $t=1$)};
+  \fill[axisred] (5.6339,0.9479) circle (1.6pt);
+  \node[right, font=\tiny, text=axisred] at (5.6639,0.9279) {$180^\circ$};
+\end{tikzpicture}
+\caption{Exact 8-piece (4-pair) bilateral mirror-symmetric dissection of an equilateral triangle ($a=2$) into a square ($s=3^{1/4}$), preserving the mirror axis $x=0$ (dashed red). All three internal cuts in each half ($Q_0 M_1$, $Q_1 M_2$, $Q_0 R$) have identical length $s/2$. In the square, vertices $O, A, B$ meet at the red interior dot with $90^\circ+60^\circ+30^\circ=180^\circ$.}
+\label{fig:sym8}
+\end{figure}
+
+\section{Pure Triangular Refinement: The 12-Triangle Construction and Four-Quarter Partition}
+\label{sec:12tri}
+
+In the 8-piece construction of Section~\ref{sec:8piece}, three of the four pairs ($P_1, P_3, P_4$) are already triangles, while only the anchor pair $P_2 = Q_0 M_1 A M_2 R$ is a convex pentagon. Any convex pentagon admits a minimal triangulation into $5 - 2 = 3$ triangles via two internal diagonals. Among the five triangulations of $P_{2R}$, drawing the two diagonals radiating from the base midpoint $M_1$—namely the vertical segment $M_1 M_2$ and the diagonal $M_1 R$—yields an unexpectedly clean decomposition into \textbf{6 symmetric triangle pairs (12 pure triangles)}:
+\begin{align}
+P_{2AR} &= \triangle Q_0 M_1 R, &
+P_{2BR} &= \triangle M_1 A M_2, &
+P_{2CR} &= \triangle M_1 M_2 R.
+\end{align}
+Because $P_{2AR}, P_{2BR}, P_{2CR}$ move rigidly together under $\Phi_{2R}$, Theorem~\ref{thm:assembly} guarantees exact closure into the square without modifying any motion.
+
+\begin{theorem}[Exact Four-Quarter Area Partition]
+\label{thm:quarters}
+In the 12-triangle mirror-symmetric dissection of an equilateral triangle of total area $L = \frac{\sqrt{3}}{4}a^2$, the six symmetric triangle pairs partition $L$ into four exact quarters ($\frac{1}{4}L$ each):
+\begin{enumerate}
+  \item \textbf{First quarter (Square DNA):} $P_{2A}$ ($\triangle Q_0 M_1 R$ and its mirror) is an exact $45^\circ\text{--}45^\circ\text{--}90^\circ$ isosceles right triangle pair with legs $s/2$ and combined area
+  \begin{equation}
+  \mathrm{Area}(P_{2A}) = \frac{1}{4}\,L.
+  \end{equation}
+  \item \textbf{Second quarter (Triangle DNA):} $P_{2B}$ ($\triangle M_1 A M_2$ and its mirror) forms a $30^\circ\text{--}60^\circ\text{--}90^\circ$ right triangle pair (half-scale copy of $T^\pm$) of area
+  \begin{equation}
+  \mathrm{Area}(P_{2B}) = \frac{1}{4}\,L.
+  \end{equation}
+  \item \textbf{Third quarter (Conjugate pair $1+2C$):}
+  \begin{equation}
+  \mathrm{Area}(P_1) = \frac{\alpha}{4}\,L, \qquad
+  \mathrm{Area}(P_{2C}) = \frac{1-\alpha}{4}\,L, \qquad
+  \mathrm{Area}(P_1) + \mathrm{Area}(P_{2C}) = \frac{1}{4}\,L.
+  \end{equation}
+  \item \textbf{Fourth quarter (Conjugate pair $3+4$):}
+  \begin{equation}
+  \mathrm{Area}(P_3) = \frac{\alpha}{4\sqrt{3}}\,L, \qquad
+  \mathrm{Area}(P_4) = \frac{\sqrt{3}-\alpha}{4\sqrt{3}}\,L, \qquad
+  \mathrm{Area}(P_3) + \mathrm{Area}(P_4) = \frac{1}{4}\,L.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Take $a=2$ so $L = \sqrt{3}$ and each twin pair's combined area equals twice the area of its right-half triangle.
+\begin{enumerate}
+  \item By Theorem~\ref{thm:cuts}, $Q_0 M_1 \perp Q_0 R$ and $|Q_0 M_1| = |Q_0 R| = s/2$. Hence $\triangle Q_0 M_1 R$ is a $45^\circ\text{--}45^\circ\text{--}90^\circ$ triangle with combined pair area $2 \cdot \frac{1}{2}(s/2)^2 = \frac{s^2}{4} = \frac{\sqrt{3}}{4} = \frac{1}{4}L$.
+  \item The vertices $M_1 = (1/2,0)$, $A=(1,0)$, $M_2=(1/2,\sqrt{3}/2)$ form a right triangle at $M_1$ with legs $1/2$ and $\sqrt{3}/2$ (angles $90^\circ, 60^\circ, 30^\circ$). Its combined pair area is $2 \cdot \frac{1}{2}\cdot\frac{1}{2}\cdot\frac{\sqrt{3}}{2} = \frac{\sqrt{3}}{4} = \frac{1}{4}L$.
+  \item $\triangle Q_0 Q_1 R$ has right angle at $R$ with legs $|Q_0 R| = \frac{3^{1/4}}{2}$ and $|Q_1 R| = \frac{3^{1/4}\alpha}{2}$, giving combined pair area $2 \cdot \frac{1}{2} \cdot \frac{\sqrt{3}\,\alpha}{4} = \frac{\alpha}{4}L$. Meanwhile, $Q_0 M_1 M_2 R$ is a right trapezoid (right angles at $Q_0$ and $R$) of height $|Q_0 R| = s/2$ and parallel bases $|Q_0 M_1| = s/2$ and $|R M_2| = \frac{s}{2}(1-\alpha)$, so $\triangle M_1 M_2 R$ has base $|R M_2|$ and altitude $|Q_0 R| = s/2$, giving combined pair area $2 \cdot \frac{1}{2} \cdot \frac{s^2(1-\alpha)}{4} = \frac{1-\alpha}{4}L$. Summing cancels $\alpha$ identically to $\frac{1}{4}L$.
+  \item $\triangle O M_1 Q_0$ has right angle at $O$ with legs $1/2$ and $\alpha/2$, giving combined pair area $2 \cdot \frac{1}{2}\cdot\frac{\alpha}{4} = \frac{\alpha}{4} = \frac{\alpha}{4\sqrt{3}}L$. For $\triangle B Q_1 M_2$, the base along the mirror axis has length $|B Q_1| = \sqrt{3} - \frac{\sqrt{3}+\alpha}{2} = \frac{\sqrt{3}-\alpha}{2}$ and horizontal altitude $x(M_2) = \frac{1}{2}$, giving combined pair area $2 \cdot \frac{1}{2}\cdot\frac{1}{2}\cdot\frac{\sqrt{3}-\alpha}{2} = \frac{\sqrt{3}-\alpha}{4} = \frac{\sqrt{3}-\alpha}{4\sqrt{3}}L$. Summing cancels $\alpha$ identically to $\frac{1}{4}L$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}[Hidden Similarity and Obtuse Angle Identity]
+\label{thm:sim}
+In the 12-triangle dissection:
+\begin{enumerate}
+  \item The right triangles $P_{1R} = \triangle Q_0 Q_1 R$ and $P_{3R} = \triangle O M_1 Q_0$ are strictly similar, with exact linear scale factor $k = 3^{1/4} = s$ and area ratio $k^2 = \sqrt{3}$.
+  \item The obtuse triangles $P_{2CR} = \triangle M_1 M_2 R$ and $P_{4R} = \triangle B Q_1 M_2$ share the identical obtuse angle:
+  \begin{equation}
+  \angle M_1 M_2 R = \angle B Q_1 M_2 = \arccos\!\left(-\frac{\alpha}{3^{1/4}}\right) \approx 130.5503^\circ.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), compare the sorted side lengths of right triangles $P_{3R}$ and $P_{1R}$:
+\begin{equation}
+\frac{|Q_1 R|}{|O Q_0|} = \frac{3^{1/4}\alpha/2}{\alpha/2} = 3^{1/4}, \qquad
+\frac{|Q_0 R|}{|O M_1|} = \frac{3^{1/4}/2}{1/2} = 3^{1/4}, \qquad
+\frac{|Q_0 Q_1|}{|M_1 Q_0|} = \frac{\sqrt{3}/2}{3^{1/4}/2} = 3^{1/4}.
+\end{equation}
+All three ratios equal $3^{1/4}$, establishing SSS similarity with area ratio $(3^{1/4})^2 = \sqrt{3}$.
+
+For (2), observe that $M_1 M_2$ is strictly vertical ($x = 1/2$), hence parallel to the mirror axis $OB$ ($x=0$). Since $Q_1, R, M_2$ are collinear, the transversal $Q_1 M_2$ intersects parallel lines $OB$ and $M_1 M_2$, making $\angle B Q_1 M_2$ and $\angle M_1 M_2 R$ equal alternate interior angles. Computing the normalized dot product of unit vector $(0,1)$ along $Q_1 B$ with $\overrightarrow{Q_1 M_2}/|Q_1 M_2| = (1/3^{1/4}, -\alpha/3^{1/4})$ directly gives $\cos(\angle B Q_1 M_2) = -\alpha / 3^{1/4}$.
+\end{proof}
+
+Table~\ref{tab:12tri} compiles the complete closed-form and numerical metrics for all six triangle pairs at the practical physical scale $a = 20\,\mathrm{cm}$ ($L = 100\sqrt{3} \approx 173.21\,\mathrm{cm}^2$, $s = 10\cdot 3^{1/4} \approx 13.16\,\mathrm{cm}$), and Figure~\ref{fig:tri12} displays the pure-triangular transition.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact algebraic and numerical properties of the 6 symmetric triangle pairs (12 triangles) for an equilateral triangle of side $a = 20\,\mathrm{cm}$ ($L \approx 173.21\,\mathrm{cm}^2$). Here $\alpha = \sqrt{\sqrt{3}-1}$.}
+\label{tab:12tri}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llllccc@{}}
+\toprule
+\textbf{Pair} & \textbf{$T^+$} & \textbf{Angles ($^\circ$)} & \textbf{Exact Ratio} & \textbf{1 Pc ($\mathrm{cm}^2$)} & \textbf{Pair ($\mathrm{cm}^2$)} & \textbf{Share} \\
+\midrule
+1 & $Q_0 Q_1 R$ & $90.0, 49.4, 40.6$ & $\alpha/4$ & $18.52$ & $37.05$ & $21.39\%$ \\
+2A & $Q_0 M_1 R$ & $90.0, 45.0, 45.0$ & $1/4$ & $21.65$ & $43.30$ & $\mathbf{25.00\%}$ \\
+2B & $M_1 A M_2$ & $90.0, 60.0, 30.0$ & $1/4$ & $21.65$ & $43.30$ & $\mathbf{25.00\%}$ \\
+2C & $M_1 M_2 R$ & $130.6, 45.0, 4.4$ & $(1-\alpha)/4$ & $3.13$ & $6.25$ & $3.61\%$ \\
+3 & $O M_1 Q_0$ & $90.0, 49.4, 40.6$ & $\alpha/(4\sqrt{3})$ & $10.70$ & $21.39$ & $12.35\%$ \\
+4 & $B Q_1 M_2$ & $130.6, 30.0, 19.4$ & $(\sqrt{3}-\alpha)/(4\sqrt{3})$ & $10.96$ & $21.91$ & $12.65\%$ \\
+\midrule
+\textbf{Total} & \textbf{12 Tri.} & \textbf{4 right, 2 obtuse} & $\mathbf{1}$ & $\mathbf{86.60}$ & $\mathbf{173.21}$ & $\mathbf{100.00\%}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \filldraw[fill=skyR, draw=slate, line width=0.55pt, line join=round] (0.0000,0.8342) -- (0.0000,2.5230) -- (0.8342,1.8092) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (0.2781,1.7221) {1R};
+  \filldraw[fill=skyL, draw=slate, line width=0.55pt, line join=round] (0.0000,0.8342) -- (0.0000,2.5230) -- (-0.8342,1.8092) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (-0.2781,1.7221) {1K};
+  \filldraw[fill=goldR, draw=slate, line width=0.55pt, line join=round] (0.0000,0.8342) -- (0.9750,0.0000) -- (0.8342,1.8092) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (0.6031,0.8811) {2AR};
+  \filldraw[fill=goldL, draw=slate, line width=0.55pt, line join=round] (0.0000,0.8342) -- (-0.9750,0.0000) -- (-0.8342,1.8092) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (-0.6031,0.8811) {2AK};
+  \filldraw[fill=violetR, draw=slate, line width=0.55pt, line join=round] (0.9750,0.0000) -- (1.9500,0.0000) -- (0.9750,1.6887) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (1.3000,0.5629) {2BR};
+  \filldraw[fill=violetL, draw=slate, line width=0.55pt, line join=round] (-0.9750,0.0000) -- (-1.9500,0.0000) -- (-0.9750,1.6887) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (-1.3000,0.5629) {2BK};
+  \filldraw[fill=orangeR, draw=slate, line width=0.55pt, line join=round] (0.9750,0.0000) -- (0.9750,1.6887) -- (0.8342,1.8092) -- cycle;
+  \filldraw[fill=orangeL, draw=slate, line width=0.55pt, line join=round] (-0.9750,0.0000) -- (-0.9750,1.6887) -- (-0.8342,1.8092) -- cycle;
+  \filldraw[fill=mintR, draw=slate, line width=0.55pt, line join=round] (0.0000,0.0000) -- (0.9750,0.0000) -- (0.0000,0.8342) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (0.3250,0.2781) {3R};
+  \filldraw[fill=mintL, draw=slate, line width=0.55pt, line join=round] (0.0000,0.0000) -- (-0.9750,0.0000) -- (0.0000,0.8342) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (-0.3250,0.2781) {3K};
+  \filldraw[fill=roseR, draw=slate, line width=0.55pt, line join=round] (0.0000,3.3775) -- (0.0000,2.5230) -- (0.9750,1.6887) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (0.3250,2.5297) {4R};
+  \filldraw[fill=roseL, draw=slate, line width=0.55pt, line join=round] (0.0000,3.3775) -- (0.0000,2.5230) -- (-0.9750,1.6887) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (-0.3250,2.5297) {4K};
+  \draw[axisred, dashed, line width=0.8pt] (0,-0.32) -- (0,3.6975);
+  \node[below, font=\footnotesize] at (0,-0.55) {(a) 12-triangle dissection ($t=0$)};
+  \draw[->, thick, slate] (2.45,1.6887) -- (3.35,1.6887) node[midway, above, font=\scriptsize] {6 pairs};
+  \node[font=\scriptsize] at (2.90,1.4387) {$4\times 25\%$};
+  \filldraw[fill=skyR, draw=slate, line width=0.55pt, line join=round] (5.0000,0.4056) -- (6.2832,1.5035) -- (6.2832,0.4056) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (5.8554,0.7715) {1R};
+  \filldraw[fill=skyL, draw=slate, line width=0.55pt, line join=round] (5.0000,0.4056) -- (3.7168,1.5035) -- (3.7168,0.4056) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (4.1446,0.7715) {1K};
+  \filldraw[fill=goldR, draw=slate, line width=0.55pt, line join=round] (5.0000,2.9719) -- (5.0000,1.6887) -- (6.2832,2.9719) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (5.4277,2.5442) {2AR};
+  \filldraw[fill=goldL, draw=slate, line width=0.55pt, line join=round] (5.0000,2.9719) -- (5.0000,1.6887) -- (3.7168,2.9719) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (4.5723,2.5442) {2AK};
+  \filldraw[fill=violetR, draw=slate, line width=0.55pt, line join=round] (5.0000,1.6887) -- (5.6339,0.9479) -- (6.2832,2.7866) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (5.6390,1.8078) {2BR};
+  \filldraw[fill=violetL, draw=slate, line width=0.55pt, line join=round] (5.0000,1.6887) -- (4.3661,0.9479) -- (3.7168,2.7866) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (4.3610,1.8078) {2BK};
+  \filldraw[fill=orangeR, draw=slate, line width=0.55pt, line join=round] (5.0000,1.6887) -- (6.2832,2.7866) -- (6.2832,2.9719) -- cycle;
+  \filldraw[fill=orangeL, draw=slate, line width=0.55pt, line join=round] (5.0000,1.6887) -- (3.7168,2.7866) -- (3.7168,2.9719) -- cycle;
+  \filldraw[fill=mintR, draw=slate, line width=0.55pt, line join=round] (5.6339,0.9479) -- (5.0000,1.6887) -- (5.0000,0.4056) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (5.2113,1.0141) {3R};
+  \filldraw[fill=mintL, draw=slate, line width=0.55pt, line join=round] (4.3661,0.9479) -- (5.0000,1.6887) -- (5.0000,0.4056) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (4.7887,1.0141) {3K};
+  \filldraw[fill=roseR, draw=slate, line width=0.55pt, line join=round] (5.6339,0.9479) -- (6.2832,1.5035) -- (6.2832,2.7866) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (6.0667,1.7460) {4R};
+  \filldraw[fill=roseL, draw=slate, line width=0.55pt, line join=round] (4.3661,0.9479) -- (3.7168,1.5035) -- (3.7168,2.7866) -- cycle;
+  \node[font=\tiny\bfseries, text=slate] at (3.9333,1.7460) {4K};
+  \draw[axisred, dashed, line width=0.8pt] (5.0000,0.0856) -- (5.0000,3.2919);
+  \node[below, font=\footnotesize] at (5.0000,-0.55) {(b) Closed square from 12 triangles ($t=1$)};
+\end{tikzpicture}
+\caption{Pure-triangular refinement into 6 symmetric pairs (12 triangles). Splitting the anchor pentagon along $M_1 M_2$ and $M_1 R$ isolates exact $25\%$ quarters: the $45^\circ\text{--}45^\circ\text{--}90^\circ$ pair $2A$ (gold) and the $30^\circ\text{--}60^\circ\text{--}90^\circ$ pair $2B$ (violet).}
+\label{fig:tri12}
+\end{figure}
+
+\section{Three-Dimensional Extension: The 6-Pyramid Cube and Gnomonic Projection}
+\label{sec:3d}
+
+Stepping from $n=2$ to $n=3$ in the balanced ternary mirror space $\mathbb{T}^3$ (Proposition~\ref{prop:tn}) yields the stratum decomposition $27 = 1 + 6 + 12 + 8$. The unique center $\mathbf{0} = (0,0,0)$ and the six unit-weight normal vectors
+\begin{equation}
+\mathcal{N}_6 = \{(\pm 1, 0, 0),\; (0, \pm 1, 0),\; (0, 0, \pm 1)\}
+\end{equation}
+induce a canonical mirror-symmetric decomposition of the cube $C_R = [-R, R]^3$ into six congruent right square pyramids $\Pi_{\mathbf{n}}$ ($\mathbf{n} \in \mathcal{N}_6$), each having its apex at the mirror center $O(0,0,0)$ and its base on the cube face $\{\mathbf{p} \in C_R : \mathbf{p}\cdot \mathbf{n} = R\}$.
+
+\begin{proposition}[6-Pyramid Volume Law and Gnomonic Homotopy]
+\label{prop:3d}
+Let $C_R = [-R, R]^3$ circumscribe the sphere $S^2(R) = \{\mathbf{p}\in\mathbb{R}^3 : \|\mathbf{p}\|_2 = R\}$. Then:
+\begin{enumerate}
+  \item Each of the six congruent pyramids $\Pi_{\mathbf{n}}$ ($\mathbf{n} \in \mathcal{N}_6$) has volume $V_{\mathrm{pyr}} = \frac{4}{3}R^3$, satisfying $V(C_R) = 6 V_{\mathrm{pyr}} = 8R^3$ and the exact sphere--pyramid ratio
+  \begin{equation}
+  V_{\mathrm{sphere}}(R) = \frac{4}{3}\pi R^3 = \pi \, V_{\mathrm{pyr}}.
+  \end{equation}
+  \item Along every space diagonal $\{(\pm t, \pm t, \pm t)\}$, three pyramid lateral faces meet symmetrically at dihedral angles of $120^\circ$.
+  \item The central gnomonic projection $\Phi: S^2(R) \to \partial C_R$ given by
+  \begin{equation}
+  \Phi(\mathbf{p}) = \frac{R\,\mathbf{p}}{\|\mathbf{p}\|_\infty} = \frac{R\,\mathbf{p}}{\max(|x|, |y|, |z|)}
+  \end{equation}
+  is a $\mathbb{T}^3$-equivariant homeomorphism ($\Phi(\mathcal{M}_3(\mathbf{p})) = \mathcal{M}_3(\Phi(\mathbf{p}))$), admitting the continuous radial morph $H_\tau(\mathbf{q}) = (1-\tau)\frac{R\,\mathbf{q}}{\|\mathbf{q}\|_2} + \tau \mathbf{q}$ ($\tau \in [0,1]$, $\mathbf{q}\in\partial C_R$) between the sphere ($\tau=0$) and the 6-pyramid cube ($\tau=1$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Each pyramid $\Pi_{\mathbf{n}}$ has square base area $(2R)^2 = 4R^2$ and perpendicular height $R$, so $V_{\mathrm{pyr}} = \frac{1}{3}(4R^2)R = \frac{4}{3}R^3$. Since $\mathrm{Vol}(B_R) = \frac{4}{3}\pi R^3$, dividing by $V_{\mathrm{pyr}}$ gives $\pi$ identically. The three lateral planes meeting along the diagonal $x=y=z$ have equations $x=y$, $y=z$, and $z=x$; their unit normals are $\frac{1}{\sqrt{2}}(1,-1,0)$, $\frac{1}{\sqrt{2}}(0,1,-1)$, and $\frac{1}{\sqrt{2}}(-1,0,1)$, whose pairwise inner products equal $-\frac{1}{2} = \cos 120^\circ$. Finally, $\|\mathcal{M}_3(\mathbf{p})\|_\infty = \|-\mathbf{p}\|_\infty = \|\mathbf{p}\|_\infty$, proving $\mathbb{T}^3$-equivariance of $\Phi$, while $H_\tau$ linearly interpolates along each central ray from $O$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.35,
+  x={(0.866cm,-0.32cm)},
+  y={(0.5cm,0.45cm)},
+  z={(0cm,0.92cm)}]
+  % Back edges of cube
+  \draw[slate!45, dashed, line width=0.6pt] (-1,-1,-1) -- (1,-1,-1) -- (1,1,-1) -- (-1,1,-1) -- cycle;
+  \draw[slate!45, dashed, line width=0.6pt] (-1,1,-1) -- (-1,1,1);
+
+  % Highlight +Z top pyramid
+  \fill[tealFill, opacity=0.62] (-1,-1,1) -- (1,-1,1) -- (1,1,1) -- (-1,1,1) -- cycle;
+  \fill[tealFill, opacity=0.35] (0,0,0) -- (-1,-1,1) -- (1,-1,1) -- cycle;
+  \fill[tealFill, opacity=0.35] (0,0,0) -- (1,-1,1) -- (1,1,1) -- cycle;
+
+  % Highlight +X right pyramid face
+  \fill[amberFill, opacity=0.55] (1,-1,-1) -- (1,1,-1) -- (1,1,1) -- (1,-1,1) -- cycle;
+
+  % Highlight -Y front-left pyramid face
+  \fill[blueFill, opacity=0.45] (-1,-1,-1) -- (1,-1,-1) -- (1,-1,1) -- (-1,-1,1) -- cycle;
+
+  % Pyramid slant edges from center O(0,0,0) to vertices
+  \foreach \vx/\vy/\vz in {-1/-1/1, 1/-1/1, 1/1/1, -1/1/1, 1/-1/-1, 1/1/-1, -1/-1/-1} {
+    \draw[axisred!80!black, line width=0.55pt, opacity=0.75] (0,0,0) -- (\vx,\vy,\vz);
+  }
+
+  % Front outer edges of cube
+  \draw[slate, line width=0.9pt] (-1,-1,1) -- (1,-1,1) -- (1,1,1) -- (-1,1,1) -- cycle;
+  \draw[slate, line width=0.9pt] (-1,-1,-1) -- (-1,-1,1);
+  \draw[slate, line width=0.9pt] (1,-1,-1) -- (1,-1,1);
+  \draw[slate, line width=0.9pt] (1,1,-1) -- (1,1,1);
+  \draw[slate, line width=0.9pt] (-1,-1,-1) -- (1,-1,-1) -- (1,1,-1);
+
+  % Axes of T^3
+  \draw[->, thick, teal!70!black] (0,0,0) -- (0,0,1.55) node[above, font=\scriptsize\bfseries] {$+Z\;(0,0,+1)$};
+  \draw[->, thick, orange!80!black] (0,0,0) -- (1.65,0,0) node[right, font=\scriptsize\bfseries] {$+X\;(+1,0,0)$};
+  \draw[->, thick, blue!70!black] (0,0,0) -- (0,-1.55,0) node[below left, font=\scriptsize\bfseries] {$-Y\;(0,-1,0)$};
+
+  % Center O(0,0,0)
+  \fill[axisred] (0,0,0) circle (2pt);
+  \node[left, font=\scriptsize\bfseries, text=axisred, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (-0.08,0,0.08) {$O(0,0,0)$};
+\end{tikzpicture}
+\caption{Isometric view of the 6-pyramid cube decomposition induced by the six unit-weight normal vectors of $\mathbb{T}^3 = \{-1,0,+1\}^3$. All six congruent square pyramids meet at the invariant mirror center $O(0,0,0)$, with $V_{\mathrm{sphere}} = \pi V_{\mathrm{pyr}}$.}
+\label{fig:cube3d}
+\end{figure}
+
+\section{Computational Verification and Reproducible Laboratory}
+\label{sec:comp}
+
+To ensure full reproducibility and direct visual inspection without proprietary software, all constructions in Sections~\ref{sec:8piece}--\ref{sec:3d} have been implemented as standalone, zero-dependency HTML5, SVG, and Canvas modules hosted publicly via GitHub Pages~\cite{RaviyantoLab}:
+\begin{itemize}
+  \item \textbf{2D Dissection Laboratory (\texttt{segitiga-persegi.html}):} Implements exact floating-point rigid transformations for (i) the 6-pair / 12-triangle pure dissection, (ii) the 4-pair / 8-piece bilateral dissection, (iii) Dudeney's 4-piece hinged Haberdasher dissection, and (iv) a synchronized side-by-side comparison mode across $t \in [0,1]$. At every frame, polygon areas are recomputed via the shoelace formula, verifying invariance to machine precision ($\sum \mathrm{Area} = 100\sqrt{3}\,\mathrm{cm}^2$ at $a=20\,\mathrm{cm}$), with direct vector SVG export.
+  \item \textbf{3D 6-Pyramid \& Gnomonic Simulator (\texttt{kubus-bumi.html}):} Renders the six congruent pyramids around $O(0,0,0)$ with interactive radial explosion, continuous gnomonic morphing $H_\tau$ ($\tau \in [0,1]$ between sphere and cube), adjustable transparency, and gnomonic coordinate grids.
+\end{itemize}
+
+\section{Concluding Remarks}
+\label{sec:conc}
+
+We have shown that adopting balanced ternary mirror polarity $\mathbb{T} = \{-1, 0, +1\}$ as a unifying structural constraint yields mathematically clean, closed-form geometric constructions across dimensions. In 2D, relaxing Dudeney's 4-piece minimality requirement restores exact bilateral reflection symmetry across $x = 0$ via an 8-piece dissection whose three internal cuts per half all equal $s/2$, and refines directly into a 12-triangle dissection whose areas split into four exact quarters ($4 \times \frac{1}{4}$) balancing $45^\circ\text{--}45^\circ\text{--}90^\circ$ and $30^\circ\text{--}60^\circ\text{--}90^\circ$ geometry. In 3D, the same $\mathbb{T}^n$ mirror hierarchy generates the 6-pyramid cube decomposition and its equivariant gnomonic correspondence with the sphere.
+
+Two natural open questions arise from this work: (1) whether 12 triangles (6 symmetric pairs) is the strict minimum number of triangles required for a \emph{bilaterally mirror-symmetric} rigid dissection of an equilateral triangle into a square, and (2) how the $\mathbb{T}^n$ mirror-cell hierarchy extends to symmetry-preserving scissor-congruence dissections of regular polytopes in dimensions $n \ge 3$ subject to Dehn-invariant constraints.
+
+\section*{Acknowledgments}
+The author thanks the open-source mathematics community and acknowledges computational verification and manuscript formatting assistance from AI tooling used solely for symbolic cross-checking, TikZ rendering, and LaTeX preparation; all conceptual directions and responsibility for the final text remain with the author.
+
+\begin{thebibliography}{9}
+
+\bibitem{Bolyai1832}
+F.~Bolyai, \emph{Tentamen juventutem studiosam in elementa matheseos purae, elementaris ac sublimioris, methodo intuitiva, evidentiaque huic propria, introducendi}, Marosv\'as\'arhely, 1832.
+
+\bibitem{Gerwien1833}
+P.~Gerwien, Zerschneidung jeder beliebigen Anzahl von gleichen geradlinigen Figuren in dieselben St\"ucke, \emph{Journal f\"ur die reine und angewandte Mathematik} \textbf{10} (1833), 228--234.
+
+\bibitem{Dudeney1907}
+H.~E.~Dudeney, \emph{The Canterbury Puzzles and Other Curious Problems}, W.~Heinemann, London, 1907.
+
+\bibitem{Frederickson1997}
+G.~N.~Frederickson, \emph{Dissections: Plane \& Fancy}, Cambridge University Press, Cambridge, 1997.
+
+\bibitem{Knuth1997}
+D.~E.~Knuth, \emph{The Art of Computer Programming, Volume 2: Seminumerical Algorithms}, 3rd ed., Addison-Wesley, Reading, MA, 1997 (Section 4.1: Balanced Ternary Notation).
+
+\bibitem{Leykekhman2026}
+D.~Leykekhman, Lessons from Chess: Mathematics in the Age of AI, \emph{arXiv preprint} \texttt{arXiv:2611.30852v1} [math.HO], November 2026.
+
+\bibitem{RaviyantoLab}
+Raviyanto, \emph{Geometri Prima (Primzahlgeometrie): Interactive 2D Dissection and 3D 6-Pyramid Gnomonic Laboratory}, GitHub Pages repository \url{https://raviyanto.github.io/geometri-prima/} and Zenodo archive, DOI: \texttt{10.5281/zenodo.25113937}, 2026.
+
+\end{thebibliography}
+
+\end{document}
